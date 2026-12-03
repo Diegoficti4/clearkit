@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <article class="narrow prose">
+        <span class="eyebrow">Comparison · StockLedger</span>
+        <h1>A BEAR Bulk Editor free alternative without the 10 product limit</h1>
+        <p class="lead">
+          BEAR (WooCommerce Bulk Editor and Products Manager) is a powerful plugin, but its free version lets you
+          bulk edit only a handful of products at a time. If you just need to change prices, sale prices or stock across
+          your whole catalogue, here's an honest comparison.
+        </p>
+        <p class="muted small">Last reviewed: {{lastUpdated}}. Based on BEAR's public WordPress.org listing; check it for the current limits.</p>
+
+        <h2>The short answer</h2>
+        <ul class="check-list">
+          <li><strong>StockLedger Free</strong> has no 10-product cap: work through your simple products 50, 100 or 200 per page in a keyboard-navigable spreadsheet grid and save as many as you need.</li>
+          <li>Every batch is an atomic snapshot that can be <strong>undone in one click</strong>, restoring exact previous values. Your last 10 batches are always one click away.</li>
+          <li>No upgrade banners on your other admin screens, no license key, and no external calls.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Get StockLedger Free</a>
+          <a class="btn btn-secondary" href="{{base}}stockledger/">See all features</a>
+        </div>
+
+        <h2>Where the 10-product limit bites</h2>
+        <p>The cap rarely matters while you're testing. It hurts on the days that matter most:</p>
+        <ul>
+          <li>Launching a store-wide sale on Black Friday morning.</li>
+          <li>Applying a supplier's price increase to an entire brand.</li>
+          <li>Zeroing out stock for a discontinued range spread across dozens of products.</li>
+        </ul>
+        <p>Doing those 10 products at a time is slow and easy to get wrong: you lose track of which pages you've done, and there's no single batch to roll back.</p>
+
+        <h2>Feature by feature</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col" class="ours">StockLedger Free</th><th scope="col">BEAR (free)</th><th scope="col">BEAR (Pro)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">Unlimited</span></td><td><span class="no">10</span></td><td>Unlimited</td></tr>
+              <tr><th scope="row">SKU / price / sale / stock edits</th><td class="ours"><span class="yes">Yes</span></td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Spreadsheet-style grid</th><td class="ours"><span class="yes">Yes</span>, keyboard-navigable inline grid for SKU, regular &amp; sale price, manage stock, stock quantity, stock status and backorders</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Edit any product field</th><td class="ours"><span class="no">No</span>, focused on SKU, price &amp; stock</td><td>Many fields</td><td><span class="yes">Almost all fields</span></td></tr>
+              <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Yes</span>, atomic snapshot (last 10 batches)</td><td>Per-field history</td><td>Per-field history</td></tr>
+              <tr><th scope="row">Variable products &amp; variations</th><td class="ours">Pro add-on</td><td>Check listing</td><td>Yes</td></tr>
+              <tr><th scope="row">Price</th><td class="ours">$0 (Pro {{stockledger.price}})</td><td>$0</td><td>Paid licence</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>When BEAR is the better choice</h2>
+        <p>Both plugins give you a spreadsheet grid, but BEAR's covers far more field types: descriptions, attributes, shipping classes, meta fields and images. If you manage those in bulk, BEAR Pro may be worth paying for. StockLedger deliberately focuses on the high-stakes edits (SKU, regular and sale price, stock quantity, stock status, backorders) and makes them fast, uncapped and reversible with an atomic snapshot behind every batch.</p>
+
+        <h2>Moving over safely</h2>
+        <ol class="steps">
+          <li><strong>Install StockLedger on a staging copy</strong> first if you have one. Both plugins can be active at once; they don't conflict.</li>
+          <li><strong>Run a small test batch</strong> (say, +1% on one category), check the preview, apply it, then press Undo and confirm prices are back.</li>
+          <li><strong>Run your real batch.</strong> Keep the undo entry until you've checked a few product pages on the storefront.</li>
+        </ol>
+
+        <div class="callout">
+          <p>Planning a sale? Read <a href="{{base}}stockledger/woocommerce-bulk-sale-revert/">how to bulk edit WooCommerce sale prices and revert them safely</a>.</p>
+        </div>
+        <p class="small muted">BEAR and WooCommerce are trademarks of their respective owners. ClearKit is not affiliated with the BEAR developers or with Automattic.</p>
+      </article>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <article class="narrow prose">
+        <span class="eyebrow">StockLedger</span>
+        <h1>StockLedger Privacy Policy</h1>
+        <p class="muted">Last updated: {{lastUpdated}}</p>
+
+        <div class="callout">
+          <p><strong>Summary:</strong> StockLedger Free makes <strong>zero external network calls</strong>. Everything it stores lives in your own WordPress database. The StockLedger Pro add-on contacts one service, Gumroad, only to verify your license key. We never receive your products, prices, orders or customer data.</p>
+        </div>
+
+        <h2>1. Who we are</h2>
+        <p>StockLedger is a WooCommerce plugin published by ClearKit ("we", "us"). Contact: <a href="mailto:{{supportEmail}}">{{supportEmail}}</a>.</p>
+
+        <h2>2. StockLedger Free</h2>
+        <h3>What it stores, and where</h3>
+        <ul>
+          <li><strong>Batch snapshots:</strong> for each saved batch, the product ID (and parent ID for variations) plus the before and after values of the editable fields: SKU, regular price, sale price, sale dates, manage-stock flag, stock quantity, stock status and backorders. Stored in the <code>slbe_snapshots</code> and <code>slbe_snapshot_items</code> tables.</li>
+          <li><strong>Batch metadata:</strong> the time of the batch, the WordPress user ID who ran it, a label describing the change, the number of products and its status (applied or reverted).</li>
+          <li><strong>Options:</strong> the plugin's database version, a short-lived write lock, and the optional <code>slbe_delete_data_on_uninstall</code> setting, in the <code>wp_options</code> table.</li>
+        </ul>
+        <p>All of this is stored in custom tables and options inside <em>your</em> WordPress database. It never leaves your server.</p>
+        <h3>What it sends</h3>
+        <p>Nothing. StockLedger Free has no analytics, no usage tracking, no remote notices feed, no external fonts or scripts, and no update checks outside the standard WordPress.org update system that WordPress itself runs.</p>
+        <h3>Customer and order data</h3>
+        <p>StockLedger does not read, store or process customer personal data or order data. It works only with product fields.</p>
+
+        <h2>3. StockLedger Pro add-on</h2>
+        <p>The Pro add-on makes exactly one kind of external request: it sends your license key and the product identifier to Gumroad's license API at <code>https://api.gumroad.com/v2/licenses/verify</code>, when you activate the license and periodically (at most once every 24 hours) to confirm it remains valid. If Gumroad can't be reached, Pro keeps working for 72 hours from the last successful check and retries about once an hour. No product, price, order, customer or site content is included. Gumroad handles that request under <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's privacy policy</a>.</p>
+        <p>Pro stores your license key, its last verification result and your sale campaigns (name, targeted products or category, discount, start/end time and the snapshot it reverts to) in your WordPress database. Pro updates are downloaded from your Gumroad library. Pro does not add any other external calls.</p>
+
+        <h2>4. Purchases</h2>
+        <p>Gumroad is the merchant of record for Pro. We receive the order information Gumroad shares with sellers (such as your email address and license key) and use it only to deliver your license, provide support and handle refunds. We never receive your payment card details.</p>
+
+        <h2>5. Retention and deletion</h2>
+        <ul>
+          <li><strong>By default, uninstalling keeps your audit trail.</strong> Deleting StockLedger through <em>Plugins → Delete</em> leaves the snapshot tables in place, so the store's change history survives an accidental deletion or a reinstall.</li>
+          <li><strong>Full removal is opt-in.</strong> To remove everything on uninstall, set the option <code>slbe_delete_data_on_uninstall</code> to <code>yes</code> before deleting the plugin (for example <code>wp option update slbe_delete_data_on_uninstall yes</code>). StockLedger then drops the <code>slbe_snapshots</code> and <code>slbe_snapshot_items</code> tables and deletes its options; with the same opt-in, uninstalling Pro also drops its campaigns table.</li>
+          <li>Uninstalling Pro always deletes your stored license key and verification cache, and reverts any campaign still running first.</li>
+          <li>To delete purchase records we hold about you, email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a>.</li>
+        </ul>
+
+        <h2>6. Your obligations as a store operator</h2>
+        <p>Because StockLedger stores only product data and WordPress user IDs, it doesn't change what you need to disclose in your own store's privacy policy. The WordPress user ID recorded with each batch is used solely as part of the store's audit trail of who made a change.</p>
+
+        <h2>7. Changes</h2>
+        <p>If this policy changes, we'll update the date above and note it in the plugin changelog. We will not add external calls to StockLedger Free.</p>
+
+        <h2>8. Contact</h2>
+        <p><a href="mailto:{{supportEmail}}">{{supportEmail}}</a>. See also our <a href="{{base}}terms/">Terms of Service</a> and <a href="{{base}}refunds/">Refund Policy</a>.</p>
+      </article>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

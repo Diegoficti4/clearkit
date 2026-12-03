@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <article class="narrow prose">
+        <span class="eyebrow">Guide</span>
+        <h1>How to export an HTML table to Excel without a subscription</h1>
+        <p class="lead">
+          Four free ways to get a table from a web page into Excel, from zero-install to one click, and the gotchas
+          (leading zeros, dates, merged cells) that bite each of them.
+        </p>
+        <p class="muted small">Updated {{lastUpdated}}</p>
+
+        <nav class="callout" aria-label="On this page">
+          <p><strong>On this page</strong></p>
+          <ol>
+            <li><a href="#copy-paste">Copy and paste</a></li>
+            <li><a href="#excel-from-web">Excel's "From Web" import</a></li>
+            <li><a href="#google-sheets">Google Sheets IMPORTHTML</a></li>
+            <li><a href="#extension">A local browser extension</a></li>
+            <li><a href="#pitfalls">Pitfalls to check before you trust the data</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="copy-paste">1. Copy and paste</h2>
+        <p>Select the table with your mouse, press <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd>+<kbd>C</kbd> on Mac), then paste into Excel.</p>
+        <ul>
+          <li><strong>Good for:</strong> small, simple tables you need once.</li>
+          <li><strong>Watch out for:</strong> it carries over links, fonts and colours; tables with sticky headers or virtual scrolling paste only the visible part; Excel may turn <code>00123</code> into <code>123</code> and <code>3-4</code> into a date.</li>
+          <li><strong>Tip:</strong> use <em>Paste Special → Text</em> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> in many setups) to drop formatting.</li>
+        </ul>
+
+        <h2 id="excel-from-web">2. Excel's built-in "From Web" import</h2>
+        <ol class="steps">
+          <li>In Excel for Windows or Microsoft 365, go to <strong>Data → Get Data → From Other Sources → From Web</strong>.</li>
+          <li>Paste the page URL and click <strong>OK</strong>.</li>
+          <li>In the Navigator, pick the table (Excel lists <em>Table 0</em>, <em>Table 1</em>…), then <strong>Load</strong> or <strong>Transform Data</strong> to set column types.</li>
+        </ol>
+        <ul>
+          <li><strong>Good for:</strong> public pages you want to refresh on a schedule.</li>
+          <li><strong>Watch out for:</strong> it fetches the page from Excel, not your browser, so it can't see pages behind a login, tables rendered by JavaScript or content that depends on your session. It isn't available in every Excel edition.</li>
+        </ul>
+
+        <h2 id="google-sheets">3. Google Sheets <code>IMPORTHTML</code></h2>
+        <p>In a blank sheet, type:</p>
+        <p><code>=IMPORTHTML("https://example.com/page", "table", 1)</code></p>
+        <p>The last argument is the table's position on the page, starting at 1. Then use <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</p>
+        <ul>
+          <li><strong>Good for:</strong> public, static pages; free and quick.</li>
+          <li><strong>Watch out for:</strong> same limits as Excel's import (no logins, no JavaScript-rendered tables), plus Google's servers fetch the URL, so the site sees Google, not you.</li>
+        </ul>
+
+        <h2 id="extension">4. A local browser extension</h2>
+        <p>Extensions read the table after your browser has rendered it, so they work on logged-in dashboards, JavaScript-heavy apps and intranets. The key question is <em>where the data goes</em>: some extensions send page content to a cloud service.</p>
+        <p><a href="{{base}}gridmint/">GridMint</a> (our extension) processes tables entirely in your browser. It detects both semantic HTML <code>&lt;table&gt;</code> elements and the div-based ARIA data grids (<code>role="grid"</code>, <code>role="table"</code>) that many dashboards use instead, resolves <code>colspan</code>/<code>rowspan</code>, skips hidden rows and reads form values. The free version downloads unlimited CSV rows and copies TSV or Markdown. Pro ({{gridmint.price}}, no subscription) builds typed .xlsx files with currencies, percentages, dates and booleans as real Excel values, while leading-zero codes and long SKUs stay text so Excel can't mangle them.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Install GridMint free</a>
+          <a class="btn btn-secondary" href="{{base}}gridmint/privacy/">What it can access</a>
+        </div>
+
+        <h2 id="pitfalls">Pitfalls to check before you trust the data</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Problem</th><th scope="col">What happens</th><th scope="col">Fix</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Leading zeros</th><td><code>00501</code> becomes <code>501</code></td><td>Import the column as Text, or use a tool that marks it as text</td></tr>
+              <tr><th scope="row">Long IDs</th><td>16+ digit numbers lose precision (<code>…6789</code> → <code>…6780</code>)</td><td>Keep IDs as text</td></tr>
+              <tr><th scope="row">Date order</th><td><code>03/04/2025</code> read as March 4 or April 3</td><td>Check one unambiguous row (day &gt; 12) after import</td></tr>
+              <tr><th scope="row">Merged cells</th><td>Columns shift right on some rows</td><td>Expand <code>colspan</code>/<code>rowspan</code> before export</td></tr>
+              <tr><th scope="row">Thousands separators</th><td><code>1,234</code> stays text or becomes <code>1.234</code></td><td>Set the correct locale on import</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <p><strong>Already have a CSV?</strong> Our free <a href="{{base}}tools/csv-to-xlsx/">CSV to XLSX converter</a> fixes these issues automatically and builds the Excel file in your browser, with no upload.</p>
+        </div>
+        <p class="small muted">Microsoft Excel and Google Sheets are trademarks of their respective owners. ClearKit is not affiliated with Microsoft or Google.</p>
+      </article>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

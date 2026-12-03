@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <article class="narrow prose">
+        <span class="eyebrow">Guide · WooCommerce</span>
+        <h1>How to safely bulk edit WooCommerce sale prices and revert them</h1>
+        <p class="lead">
+          Putting a few hundred products on sale is easy. Getting every one of them back to exactly its old price
+          afterwards, including variations and scheduled dates, is where stores lose money. Here's a process that works
+          with or without a plugin.
+        </p>
+        <p class="muted small">Updated {{lastUpdated}}</p>
+
+        <h2 id="how-woo-stores-sales">How WooCommerce stores a sale</h2>
+        <p>Every product, and every <em>variation</em> of a variable product, has its own fields:</p>
+        <ul>
+          <li><code>_regular_price</code>: the normal price.</li>
+          <li><code>_sale_price</code>: the discounted price, if any.</li>
+          <li><code>_sale_price_dates_from</code> / <code>_sale_price_dates_to</code>: optional schedule.</li>
+          <li><code>_price</code>: the active price WooCommerce actually charges, derived from the above.</li>
+        </ul>
+        <p>A clean revert must restore the sale price <em>and</em> the dates <em>and</em> let WooCommerce recalculate <code>_price</code>. Editing only one of them is how you end up with a product still showing "Sale!" a week after the campaign.</p>
+
+        <h2 id="before">Before you touch anything</h2>
+        <ol class="steps">
+          <li><strong>Take a database backup.</strong> Use your host's snapshot or a backup plugin. This is your last line of defence, not your undo button.</li>
+          <li><strong>Export the current prices.</strong> In <em>Products → Export</em>, include ID, SKU, type, parent, regular price, sale price and the sale dates. Keep this CSV unchanged as your "before" record.</li>
+          <li><strong>Define the selection precisely.</strong> Write down the categories or tags in the sale and whether variations are included. Ambiguity here is the #1 cause of half-reverted sales.</li>
+        </ol>
+
+        <h2 id="apply">Applying the sale</h2>
+        <h3>Option A: WooCommerce's built-in bulk edit</h3>
+        <p>In <em>Products → All Products</em>, filter by category, select products, choose <em>Bulk actions → Edit</em>, then set <em>Sale price</em> to "Set to regular price decreased by (fixed amount or %)".</p>
+        <ul>
+          <li><strong>Limitation:</strong> it doesn't reach variations of variable products. Those need editing one by one under each product's <em>Variations</em> tab.</li>
+          <li><strong>Limitation:</strong> it can't set sale schedule dates in bulk, and there is no undo.</li>
+        </ul>
+
+        <h3>Option B: Scheduled sale dates</h3>
+        <p>If your tool can set <code>_sale_price_dates_to</code>, WooCommerce's scheduled action will remove the sale price automatically after that date. That covers the "end" of the sale, but not mistakes made while applying it.</p>
+
+        <h3>Option C: A snapshot-based bulk editor</h3>
+        <p><a href="{{base}}stockledger/">StockLedger</a> records the exact before-values of every product in the batch in one atomic snapshot before it writes, then applies the change. Reverting is one click on that batch, which restores the exact previous sale price and dates (or clears them if they were empty). The free plugin covers simple products; the Pro add-on extends the same snapshots to every variation.</p>
+        <p>With Pro you can go one step further and schedule a <strong>sale campaign</strong>: pick a category or specific products, a % or fixed discount and a start and end time. At the start, StockLedger snapshots the exact regular price, sale price and sale dates of every targeted product and variation, then applies the sale; at the end (or when you click <em>End &amp; Revert Now</em>) it restores exactly those values. The revert runs even if your Pro license has lapsed, and deactivating Pro reverts running campaigns first.</p>
+
+        <h2 id="verify">Verify while the sale is live</h2>
+        <ul class="check-list">
+          <li>Open three product types on the storefront: a simple product, a variable product (pick a variation), and one that was <em>already</em> on sale before you started.</li>
+          <li>Check the cart total for one item. Themes can display a cached price that differs from the one charged.</li>
+          <li>Search your catalogue for any product with a sale price higher than its regular price; that means a rule was applied twice.</li>
+        </ul>
+
+        <h2 id="revert">Reverting the sale</h2>
+        <h3>Without a snapshot tool</h3>
+        <ol class="steps">
+          <li>Re-import your "before" CSV with <em>Products → Import</em>, ticking <strong>Update existing products</strong> and mapping only ID, regular price, sale price and sale dates.</li>
+          <li>Products that had no sale before must get an <em>empty</em> sale price. Make sure your CSV contains empty cells, not a missing column, or WooCommerce will leave the sale in place.</li>
+          <li>Clear caches (object cache, page cache, CDN) and re-check the same three products.</li>
+        </ol>
+        <h3>With StockLedger</h3>
+        <ol class="steps">
+          <li>Open <em>WooCommerce → StockLedger</em> and find the sale batch in the <em>Snapshots &amp; 1-Click Undo</em> panel (your last 10 batches are listed; Pro keeps unlimited history).</li>
+          <li>Click <strong>Undo</strong>. Every product goes back to its exact snapshot values, and the undo is logged as its own snapshot so it can be reversed too. If some products were edited elsewhere after the sale started, the confirmation tells you how many, so you can re-check them.</li>
+          <li>StockLedger writes through WooCommerce's product CRUD, so WooCommerce's own product caches stay consistent. Purge any page cache or CDN and you're done.</li>
+        </ol>
+
+        <h2 id="mistakes">The four mistakes we see most</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Mistake</th><th scope="col">Symptom</th><th scope="col">Prevention</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Variations skipped</th><td>Parent shows sale, options don't</td><td>Use a tool that edits variations, then spot-check one</td></tr>
+              <tr><th scope="row">Pre-existing sales overwritten</th><td>After revert, items that were already on sale lose their discount</td><td>Snapshot exact before-values instead of "remove sale price"</td></tr>
+              <tr><th scope="row">Dates left behind</th><td>Sale reappears or never ends</td><td>Restore or clear both schedule date fields</td></tr>
+              <tr><th scope="row">Stale cache</th><td>Storefront shows old price after revert</td><td>Purge page/object cache and CDN</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">FAQ</h2>
+        <div class="faq">
+          <details><summary>What happens if a product changed after the sale was applied?</summary><p>StockLedger's undo still restores the exact snapshot values, logs the undo as its own reversible snapshot, and reports how many products had been modified elsewhere since the original batch. If you needed one of those later edits, undo the undo or re-apply that edit. Products deleted in the meantime are skipped and counted.</p></details>
+          <details><summary>Will this work on a large catalogue?</summary><p>Yes. The grid pages through products 50, 100 or 200 rows at a time. Every save is one atomic batch: the snapshot is written first, and if a product fails to save mid-batch, the products already written are restored automatically. A write lock stops two batches from overlapping. Pro's scheduled campaigns start and end in the background via WooCommerce Action Scheduler (or WP-Cron), so nobody needs to keep a browser tab open.</p></details>
+          <details><summary>Do I need Pro to revert a sale?</summary><p>No. StockLedger Free undoes any of your last 10 batches on simple products with one click. Pro adds variations, scheduled campaigns that revert themselves, and unlimited history with per-product diffs and CSV audit export.</p></details>
+        </div>
+
+        <div class="callout">
+          <p><strong>Want this to be one click?</strong> <a href="{{stockledger.wpOrgUrl}}" rel="noopener">StockLedger Free</a> snapshots every batch and undoes any of your last 10 with no product cap. <a href="{{stockledger.gumroadUrl}}" rel="noopener">Pro ({{stockledger.price}})</a> adds variation editing and scheduled sale campaigns that revert themselves to the exact pre-campaign prices.</p>
+        </div>
+        <p class="small muted">WooCommerce is a trademark of Automattic Inc. ClearKit is not affiliated with Automattic.</p>
+      </article>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

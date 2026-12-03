@@ -1,0 +1,74 @@
+# GitHub Pages deployment for the ClearKit static site.
+#
+# Usage: copy this file to .github/workflows/github-pages.yml in the repository,
+# then in GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#
+# Optional repository variables (Settings → Secrets and variables → Actions → Variables):
+#   SITE_URL   default https://diegoficti4.github.io/clearkit
+#   BASE_PATH  default /clearkit/
+#   APP_DIR    folder containing package.json; default apps/clearkit-site ("." if the site is the repo root)
+
+name: Deploy ClearKit site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://diegoficti4.github.io/clearkit' }}
+  BASE_PATH: ${{ vars.BASE_PATH || '/clearkit/' }}
+  APP_DIR: ${{ vars.APP_DIR || 'apps/clearkit-site' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ env.APP_DIR }}/package-lock.json
+
+      - name: Install
+        working-directory: ${{ env.APP_DIR }}
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: ${{ env.APP_DIR }}
+        run: npx vitest run
+
+      - name: Build
+        working-directory: ${{ env.APP_DIR }}
+        run: npm run build
+
+      - name: Verify build (pages, canonicals, links, sitemap, robots)
+        working-directory: ${{ env.APP_DIR }}
+        run: npm run verify
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.APP_DIR }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

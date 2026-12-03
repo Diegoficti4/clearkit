@@ -1,0 +1,110 @@
+{
+  "brand": "ClearKit",
+  "tagline": "Small, honest tools for spreadsheets and stores.",
+  "defaultSiteUrl": "https://diegoficti4.github.io/clearkit",
+  "defaultBasePath": "/clearkit/",
+  "supportEmail": "support@clearkit.example",
+  "lastUpdated": "2026-12-03",
+  "gridmint": {
+    "name": "GridMint",
+    "gumroadUrl": "https://diegoficti4.gumroad.com/l/gridmint-pro",
+    "chromeStoreUrl": "https://chromewebstore.google.com/",
+    "price": "$19 one-time",
+    "priceAmount": "19.00",
+    "priceCurrency": "USD"
+  },
+  "stockledger": {
+    "name": "StockLedger",
+    "gumroadUrl": "https://diegoficti4.gumroad.com/l/stockledger-pro",
+    "wpOrgUrl": "https://wordpress.org/plugins/",
+    "price": "$39/year",
+    "priceAmount": "39.00",
+    "priceCurrency": "USD"
+  },
+  "pages": [
+    {
+      "route": "",
+      "title": "ClearKit — Local-first tools for spreadsheets and WooCommerce stores",
+      "description": "ClearKit builds GridMint, a Chrome extension that exports any HTML table or ARIA data grid to CSV or Excel, and StockLedger, a WooCommerce bulk editor with 1-click guaranteed undo. Zero telemetry, no billing traps.",
+      "schema": "home",
+      "priority": "1.0"
+    },
+    {
+      "route": "gridmint/",
+      "title": "GridMint — Export any HTML table to CSV or Excel ($19 one-time)",
+      "description": "GridMint is a Chrome extension that turns HTML tables and ARIA data grids into clean CSV, TSV, Markdown and typed Excel files, 100% in your browser. Unlimited free CSV rows, $19 one-time Pro.",
+      "schema": "gridmint",
+      "priority": "0.9"
+    },
+    {
+      "route": "gridmint/privacy/",
+      "title": "GridMint Privacy Policy — 100% local, zero tracking",
+      "description": "GridMint processes every table locally in your browser. No page data leaves your device, no analytics, no tracking cookies. Exact permission breakdown inside.",
+      "schema": null,
+      "priority": "0.5"
+    },
+    {
+      "route": "gridmint/table-capture-alternative/",
+      "title": "Table Capture Free Alternative — No-subscription HTML table exporter",
+      "description": "Looking for a Table Capture free alternative? An honest comparison with GridMint, a no-subscription HTML table exporter with unlimited free CSV rows.",
+      "schema": "gridmint",
+      "priority": "0.8"
+    },
+    {
+      "route": "gridmint/export-html-table-to-excel/",
+      "title": "How to Export an HTML Table to Excel Without a Subscription",
+      "description": "Four practical ways to export an HTML table to Excel without paying a subscription: copy-paste, Excel's From Web import, Google Sheets IMPORTHTML and GridMint.",
+      "schema": null,
+      "priority": "0.8"
+    },
+    {
+      "route": "tools/csv-to-xlsx/",
+      "title": "Free CSV to Excel (.xlsx) Converter & Cleaner — 100% in your browser",
+      "description": "Convert CSV or TSV to a real Excel .xlsx file without uploading anything. Auto-detects delimiters, infers numbers, dates and currencies, and protects leading-zero IDs.",
+      "schema": "csvTool",
+      "priority": "0.8"
+    },
+    {
+      "route": "stockledger/",
+      "title": "StockLedger — WooCommerce bulk editor with 1-click guaranteed undo",
+      "description": "StockLedger bulk edits WooCommerce SKUs, prices, sale prices and stock in a spreadsheet grid with 1-click guaranteed undo. HPOS native, no product caps, no nag banners. Pro $39/year.",
+      "schema": "stockledger",
+      "priority": "0.9"
+    },
+    {
+      "route": "stockledger/bear-bulk-editor-alternative/",
+      "title": "BEAR Bulk Editor Free Alternative Without the 10 Product Limit",
+      "description": "An honest look at BEAR Bulk Editor's free tier limits and how StockLedger Free bulk edits WooCommerce SKUs, prices and stock in a spreadsheet grid with no product cap and a guaranteed undo.",
+      "schema": "stockledger",
+      "priority": "0.8"
+    },
+    {
+      "route": "stockledger/woocommerce-bulk-sale-revert/",
+      "title": "How to Safely Bulk Edit WooCommerce Sale Prices and Revert Them",
+      "description": "A practical guide to running a WooCommerce sale in bulk and reverting it cleanly afterwards: snapshots, scheduled dates, verification and rollback.",
+      "schema": null,
+      "priority": "0.8"
+    },
+    {
+      "route": "stockledger/privacy/",
+      "title": "StockLedger Privacy Policy — Free stays local, Pro only verifies a license",
+      "description": "StockLedger Free makes zero external calls and stores everything in your WordPress database. The Pro add-on only contacts Gumroad to verify your license.",
+      "schema": null,
+      "priority": "0.5"
+    },
+    {
+      "route": "terms/",
+      "title": "Terms of Service — ClearKit",
+      "description": "The plain-language terms for using ClearKit software, including GridMint and StockLedger.",
+      "schema": null,
+      "priority": "0.3"
+    },
+    {
+      "route": "refunds/",
+      "title": "Refund Policy — 14 days, no questions asked — ClearKit",
+      "description": "Every ClearKit purchase has a 14-day no-questions-asked refund, processed through Gumroad.",
+      "schema": null,
+      "priority": "0.4"
+    }
+  ]
+}

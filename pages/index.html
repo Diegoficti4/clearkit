@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">ClearKit software studio</span>
+            <h1>Small, honest tools that do one job well.</h1>
+            <p class="lead">
+              ClearKit makes <strong>GridMint</strong>, a Chrome extension that turns any web table or ARIA data grid
+              into a clean CSV or Excel file, and <strong>StockLedger</strong>, a WooCommerce bulk editor where every
+              batch can be undone in one click.
+            </p>
+            <ul class="pills" aria-label="Our principles">
+              <li class="pill">Zero telemetry</li>
+              <li class="pill">No hidden billing traps</li>
+              <li class="pill">Local-first &amp; reversible</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="{{base}}gridmint/">Explore GridMint</a>
+              <a class="btn btn-secondary" href="{{base}}stockledger/">Explore StockLedger</a>
+            </div>
+          </div>
+          <figure class="figure">
+            <svg viewBox="0 0 480 300" role="img" aria-labelledby="hero-svg-title">
+              <title id="hero-svg-title">Your data stays on your device: browser and WordPress store, with no arrows to outside servers</title>
+              <rect x="20" y="30" width="200" height="150" rx="12" class="svg-bg" />
+              <rect x="20" y="30" width="200" height="150" rx="12" class="svg-line" stroke-width="2" />
+              <rect x="20" y="30" width="200" height="28" rx="12" class="svg-tint" />
+              <circle cx="38" cy="44" r="5" class="svg-bad" /><circle cx="54" cy="44" r="5" class="svg-muted" /><circle cx="70" cy="44" r="5" class="svg-brand" />
+              <g class="svg-line" stroke-width="1.5">
+                <rect x="40" y="74" width="160" height="88" />
+                <line x1="40" y1="96" x2="200" y2="96" /><line x1="40" y1="118" x2="200" y2="118" /><line x1="40" y1="140" x2="200" y2="140" />
+                <line x1="93" y1="74" x2="93" y2="162" /><line x1="147" y1="74" x2="147" y2="162" />
+              </g>
+              <rect x="40" y="74" width="160" height="22" class="svg-brand" opacity="0.18" />
+              <text x="120" y="204" text-anchor="middle" class="svg-label">GridMint · in your browser</text>
+
+              <rect x="260" y="30" width="200" height="150" rx="12" class="svg-bg" />
+              <rect x="260" y="30" width="200" height="150" rx="12" class="svg-line" stroke-width="2" />
+              <rect x="280" y="54" width="160" height="26" rx="6" class="svg-soft" />
+              <rect x="280" y="88" width="160" height="26" rx="6" class="svg-soft" />
+              <rect x="280" y="122" width="100" height="34" rx="8" class="svg-brand" />
+              <text x="330" y="144" text-anchor="middle" class="svg-on-brand">↺ Undo</text>
+              <text x="360" y="204" text-anchor="middle" class="svg-label">StockLedger · in your store</text>
+
+              <rect x="40" y="232" width="400" height="44" rx="22" class="svg-tint" />
+              <text x="240" y="259" text-anchor="middle" class="svg-label">Your data never leaves your device or your server</text>
+            </svg>
+            <figcaption>Both products work where your data already lives. No ClearKit servers in the loop.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="products-heading">
+        <div class="container">
+          <h2 id="products-heading">Two products, one philosophy</h2>
+          <div class="grid-2">
+            <article class="card product-card">
+              <svg class="card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="10" class="svg-tint" />
+                <g class="svg-stroke-brand" stroke-width="2.4"><rect x="9" y="11" width="26" height="22" rx="2" /><line x1="9" y1="18" x2="35" y2="18" /><line x1="18" y1="11" x2="18" y2="33" /></g>
+              </svg>
+              <h3>GridMint <span class="badge">Chrome extension</span></h3>
+              <p>
+                Export any HTML <code>&lt;table&gt;</code> or div-based ARIA data grid (<code>role="grid"</code>,
+                <code>role="table"</code>) to CSV, TSV, Markdown or a real Excel workbook. Merged cells line up, leading
+                zeros stay put, and the data never leaves your browser.
+              </p>
+              <ul class="check-list">
+                <li>Free: unlimited CSV rows, Copy TSV and Copy Markdown</li>
+                <li>Pro: typed .xlsx, multi-page &amp; infinite-scroll capture, combined tables, per-site templates</li>
+                <li>Pro is <strong>{{gridmint.price}}</strong>. No subscription.</li>
+              </ul>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="{{base}}gridmint/">See GridMint</a>
+                <a class="btn btn-secondary" href="{{base}}gridmint/privacy/">Privacy policy</a>
+              </div>
+            </article>
+            <article class="card product-card">
+              <svg class="card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="10" class="svg-tint" />
+                <path d="M15 17h12a7 7 0 010 14H17" class="svg-stroke-brand" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M19 12l-5 5 5 5" class="svg-stroke-brand" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <h3>StockLedger <span class="badge">WooCommerce plugin</span></h3>
+              <p>
+                Bulk edit SKUs, prices, sale prices and stock in a keyboard-friendly spreadsheet grid. Every batch is
+                snapshotted atomically first, so a mistake is one click away from being undone.
+              </p>
+              <ul class="check-list">
+                <li>Free: no product caps, bulk formulas, 1-click undo of your last 10 batches</li>
+                <li>Pro: variation editing, auto-reverting sale campaigns, unlimited audit history</li>
+                <li>HPOS native, no nag banners in your admin</li>
+                <li>Pro is <strong>{{stockledger.price}}</strong>, cancel anytime.</li>
+              </ul>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="{{base}}stockledger/">See StockLedger</a>
+                <a class="btn btn-secondary" href="{{base}}stockledger/privacy/">Privacy policy</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="philosophy-heading">
+        <div class="container">
+          <h2 id="philosophy-heading">What we promise, and how you can check it</h2>
+          <div class="grid-3">
+            <div class="card">
+              <svg class="card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="10" class="svg-tint" />
+                <circle cx="22" cy="22" r="10" class="svg-stroke-brand" stroke-width="2.6" />
+                <line x1="15" y1="29" x2="29" y2="15" class="svg-stroke-brand" stroke-width="2.6" />
+              </svg>
+              <h3>Zero telemetry</h3>
+              <p>
+                No analytics SDKs, no usage pings, no tracking cookies, including on this website. The only network call
+                our products ever make is a Gumroad license check, and only after you enter a Pro key.
+              </p>
+            </div>
+            <div class="card">
+              <svg class="card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="10" class="svg-tint" />
+                <rect x="12" y="13" width="20" height="18" rx="3" class="svg-stroke-brand" stroke-width="2.4" />
+                <path d="M17 22h10M22 17v10" class="svg-stroke-brand" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <h3>No hidden billing traps</h3>
+              <p>
+                Prices are on the page and checkout runs through Gumroad. No auto-upgrades, no per-row metering and no
+                "contact sales". Every purchase comes with a <a href="{{base}}refunds/">14-day refund</a>.
+              </p>
+            </div>
+            <div class="card">
+              <svg class="card-icon" viewBox="0 0 44 44" aria-hidden="true">
+                <rect width="44" height="44" rx="10" class="svg-tint" />
+                <path d="M14 22a8 8 0 1 0 3-6.2" class="svg-stroke-brand" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M13 11v6h6" class="svg-stroke-brand" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <h3>Local-first &amp; reversible</h3>
+              <p>
+                Your tables are processed in your browser, and your store data stays in your WordPress database. Every
+                bulk change is snapshotted before it is written, so you can roll it back exactly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tool-heading">
+        <div class="container">
+          <div class="card">
+            <h2 id="tool-heading">Free tool: CSV → Excel converter</h2>
+            <p>
+              Got a messy CSV? Our free <a href="{{base}}tools/csv-to-xlsx/">CSV to XLSX converter</a> cleans it up,
+              detects numbers, dates and currencies, protects leading-zero IDs, and builds a real .xlsx file entirely in
+              your browser. No upload, no sign-up.
+            </p>
+            <a class="btn btn-primary" href="{{base}}tools/csv-to-xlsx/">Open the converter</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

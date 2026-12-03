@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <article class="narrow prose">
+        <span class="eyebrow">GridMint</span>
+        <h1>GridMint Privacy Policy</h1>
+        <p class="muted">Last updated: {{lastUpdated}}</p>
+
+        <div class="callout">
+          <p><strong>Summary:</strong> GridMint processes everything locally in your browser. It does not collect, transmit, sell or share the content of the web pages you visit or the tables you export. It has no analytics, no tracking cookies and no remote code. The only network request it can make is to <code>api.gumroad.com</code>, and only after you choose to enter a Pro license key (to activate it, then about once a week to re-verify it).</p>
+        </div>
+
+        <h2>1. Who we are</h2>
+        <p>GridMint is a Chrome extension published by ClearKit ("we", "us"). Contact: <a href="mailto:{{supportEmail}}">{{supportEmail}}</a>.</p>
+
+        <h2>2. Single purpose</h2>
+        <p>GridMint has one purpose: to let you export the HTML tables and ARIA data grids on the page you are viewing to CSV, TSV, Markdown or Excel (.xlsx).</p>
+
+        <h2>3. Data processed locally, never transmitted</h2>
+        <ul>
+          <li><strong>Web page content.</strong> When you click the GridMint toolbar button, it reads the tables and ARIA data grids on the current tab so it can show them to you and build your file. This happens 100% inside your browser. No page content, URL, table data or browsing history is sent to us or to any third party.</li>
+          <li><strong>Exported files and clipboard.</strong> CSV and .xlsx files are generated in your browser and saved through Chrome's download manager; TSV and Markdown are copied to your clipboard. We never see them.</li>
+          <li><strong>Settings.</strong> Your export options (for example, CSV delimiter, header row, whitespace, empty-row and link handling) and a local count of successful exports, used only to decide when to show a one-time review prompt, are saved with <code>chrome.storage.local</code> on your device.</li>
+          <li><strong>Pro templates and captures.</strong> Per-site templates store the site's hostname, the preferred table and your column and export settings in <code>chrome.storage.local</code>. A multi-page or infinite-scroll capture in progress keeps its rows in <code>chrome.storage.session</code>, which Chrome clears when the browser closes.</li>
+        </ul>
+
+        <h2>4. The only network request: optional license verification</h2>
+        <p>If, and only if, you enter a GridMint Pro license key, the extension sends that key and the product identifier to Gumroad's license API at <code>https://api.gumroad.com/v2/licenses/verify</code> to confirm it is valid. No page content, browsing data or personal information is included in that request. Gumroad processes the request under <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's privacy policy</a>. The verification result (including the purchase email Gumroad returns) and your key are stored locally in <code>chrome.storage.local</code> so the check does not need to repeat on every use.</p>
+        <p>Activation verifies the key once. After that, a cached Pro license is re-verified about once a week (every 7 days) with <code>increment_uses_count=false</code>, so re-checks never count as new activations. If Gumroad can't be reached, nothing is revoked: Pro keeps working for a 14-day offline grace window past the re-check point, retrying at most once an hour. An explicit answer from Gumroad that the key is invalid, refunded or charged back turns Pro off immediately; if Gumroad stays unreachable past the grace window, Pro pauses until the next successful check.</p>
+        <p>If you use the free version, GridMint makes no network requests at all.</p>
+
+        <h2>5. What we do not do</h2>
+        <ul>
+          <li>No analytics, telemetry, crash reporting or usage statistics.</li>
+          <li>No tracking cookies, fingerprinting or advertising identifiers.</li>
+          <li>No sale or transfer of user data to third parties.</li>
+          <li>No use of data for purposes unrelated to the single purpose above, and no use for creditworthiness or lending.</li>
+          <li>No remotely hosted code. All code ships inside the extension package reviewed by the Chrome Web Store.</li>
+        </ul>
+
+        <h2>6. Permissions and why they are needed</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Permission</th><th scope="col">Why GridMint needs it</th><th scope="col">What it does not do</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>activeTab</code></th>
+                <td>Grants temporary access to the tab you are on only after you click the GridMint button, so it can read that page's tables.</td>
+                <td>No access to other tabs, and no background access to sites you visit.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>scripting</code></th>
+                <td>Injects GridMint's bundled table-detection script into that active tab after your click.</td>
+                <td>Never injects remote code and never runs on pages you did not activate it on.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>storage</code></th>
+                <td>Saves your settings and, if you bought Pro, your license key, verification status, per-site templates and in-progress multi-page captures on your device.</td>
+                <td>Does not store browsing history, and nothing it stores is synced or sent anywhere.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>downloads</code></th>
+                <td>Saves the CSV or .xlsx file you asked for to your downloads folder.</td>
+                <td>Does not read or modify your other downloads.</td>
+              </tr>
+              <tr>
+                <th scope="row">Host permission: <code>https://api.gumroad.com/*</code></th>
+                <td>Lets the extension call Gumroad's license API (<code>/v2/licenses/verify</code>) to activate and periodically re-verify a Pro key you entered.</td>
+                <td>Grants no access to any website you visit; it only covers Gumroad's API, and the free version never uses it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These match the <code>permissions</code> and <code>host_permissions</code> declared in GridMint's <code>manifest.json</code> and its Chrome Web Store Privacy practices tab. The single host permission is <code>https://api.gumroad.com/*</code>; GridMint does not request broad host permissions such as <code>&lt;all_urls&gt;</code>, and does not use the <code>tabs</code>, <code>history</code>, <code>cookies</code> or <code>webRequest</code> permissions.</p>
+
+        <h2>7. Chrome Web Store Limited Use disclosure</h2>
+        <p>GridMint's use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+        <h2>8. Purchases</h2>
+        <p>Pro purchases are handled by Gumroad as the merchant of record. We receive the order details Gumroad provides to sellers (such as your email address and license key) only to deliver your license, provide support and process refunds. We do not receive your card details.</p>
+
+        <h2>9. Data retention and deletion</h2>
+        <p>Everything GridMint stores lives in your browser. Removing the extension deletes it. To have purchase records related to you deleted, email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a>. Records Gumroad must keep for tax purposes are governed by Gumroad's policy.</p>
+
+        <h2>10. Children</h2>
+        <p>GridMint is a productivity tool not directed at children under 13, and we do not knowingly collect data from anyone.</p>
+
+        <h2>11. Changes</h2>
+        <p>If this policy changes, we will update the date above and describe material changes in the extension's release notes. We will not start collecting new kinds of data without updating this policy and the Chrome Web Store disclosures first.</p>
+
+        <h2>12. Contact</h2>
+        <p>Questions about privacy: <a href="mailto:{{supportEmail}}">{{supportEmail}}</a>. See also our <a href="{{base}}terms/">Terms of Service</a>.</p>
+      </article>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

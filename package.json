@@ -1,0 +1,28 @@
+{
+  "name": "clearkit-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ClearKit static web presence: GridMint + StockLedger landing pages, legal pages and the client-side CSV to XLSX tool.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify-build.mjs",
+    "verify:root-base": "BASE_PATH=/ SITE_URL=https://clearkit.example OUT_DIR=dist-root vite build && BASE_PATH=/ SITE_URL=https://clearkit.example OUT_DIR=dist-root node scripts/verify-build.mjs",
+    "test": "vitest run && npm run build && npm run verify && npm run verify:root-base"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

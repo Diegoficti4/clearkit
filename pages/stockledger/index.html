@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">StockLedger · WooCommerce plugin</span>
+            <h1>Bulk edit your WooCommerce store. Undo any batch in one click.</h1>
+            <p class="lead">
+              Change SKUs, prices, sale prices and stock across your whole catalogue in a keyboard-friendly spreadsheet
+              grid. StockLedger snapshots every value before it writes, so if a batch goes wrong you can roll it back
+              exactly as it was.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Get StockLedger Free</a>
+              <a class="btn btn-secondary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get Pro, {{stockledger.price}}</a>
+            </div>
+            <ul class="pills" aria-label="Highlights">
+              <li class="pill"><span class="badge">HPOS native</span></li>
+              <li class="pill">No product caps</li>
+              <li class="pill">No nag banners</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <svg viewBox="0 0 480 300" role="img" aria-labelledby="sl-undo-title">
+              <title id="sl-undo-title">Guaranteed undo flow: select products, snapshot is saved, changes are applied, one click restores the snapshot</title>
+              <rect x="10" y="10" width="460" height="280" rx="14" class="svg-soft" />
+              <g>
+                <rect x="30" y="40" width="120" height="70" rx="10" class="svg-bg" />
+                <text x="90" y="72" text-anchor="middle" class="svg-label">1 · Select</text>
+                <text x="90" y="92" text-anchor="middle" class="svg-small">1,240 products</text>
+              </g>
+              <path d="M150 75h28" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" />
+              <path d="M172 67l8 8-8 8" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <g>
+                <rect x="180" y="40" width="120" height="70" rx="10" class="svg-tint" />
+                <text x="240" y="72" text-anchor="middle" class="svg-label">2 · Snapshot</text>
+                <text x="240" y="92" text-anchor="middle" class="svg-small">old values saved</text>
+              </g>
+              <path d="M300 75h28" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" />
+              <path d="M322 67l8 8-8 8" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <g>
+                <rect x="330" y="40" width="120" height="70" rx="10" class="svg-bg" />
+                <text x="390" y="72" text-anchor="middle" class="svg-label">3 · Apply</text>
+                <text x="390" y="92" text-anchor="middle" class="svg-small">−20% sale price</text>
+              </g>
+              <path d="M390 120v50a20 20 0 01-20 20H130a20 20 0 01-20-20v-50" class="svg-stroke-brand" stroke-width="3" stroke-dasharray="6 6" />
+              <path d="M102 128l8-10 8 10" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="170" y="170" width="140" height="44" rx="22" class="svg-brand" />
+              <text x="240" y="197" text-anchor="middle" class="svg-on-brand">↺ Undo batch</text>
+              <text x="240" y="250" text-anchor="middle" class="svg-label">Restores every product to its exact snapshot</text>
+              <text x="240" y="270" text-anchor="middle" class="svg-small">price · sale price · sale dates · stock · stock status</text>
+            </svg>
+            <figcaption>Every batch is reversible. The snapshot lives in your own WordPress database.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="sl-features">
+        <div class="container">
+          <h2 id="sl-features">Built for the edits that make store owners nervous</h2>
+          <div class="grid-3">
+            <div class="card"><h3>Spreadsheet grid</h3><p>Edit SKU, regular price, sale price, manage stock, stock quantity, stock status and backorders inline. Arrow keys, Enter and Tab move between cells, and changed rows stay highlighted until you save. Filter by title or SKU, category, stock status or on-sale, 50, 100 or 200 products per page.</p></div>
+            <div class="card"><h3>Guaranteed undo</h3><p>Before a single product is written, every batch stores the exact before-values of every row in one atomic snapshot. Undo restores them exactly, including clearing sale prices and sale dates that didn't exist before. Your last 10 batches are one click away.</p></div>
+            <div class="card"><h3>Bulk formulas with preview</h3><p>Raise or lower regular prices by an amount or %, set a sale price as % off, clear sales, or add, subtract or set stock on selected rows. The Preview &amp; Apply bar shows every change first, and rows with invalid prices or sale dates must be fixed before saving.</p></div>
+            <div class="card"><h3>HPOS native, CSV out</h3><p>Declared compatible with WooCommerce High-Performance Order Storage and writes through WooCommerce's own product CRUD, so lookups, caches and hooks stay in sync. Export the current table view as CSV in one click.</p></div>
+            <div class="card"><h3>Calm admin</h3><p>Lives under WooCommerce → StockLedger. No upsell banners on other admin screens, no dashboard widgets, no "rate us" popups, no license key and nothing locked in the free plugin.</p></div>
+            <div class="card"><h3><span class="badge">Pro</span> Variations, campaigns &amp; audit</h3><p>A separate add-on: bulk-edit every variation inline, schedule sale campaigns that snapshot exact prices and revert them automatically, and keep unlimited history with per-product diffs and CSV audit export.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" aria-labelledby="sl-compare">
+        <div class="container">
+          <h2 id="sl-compare">How StockLedger compares</h2>
+          <p class="muted">Based on the free versions' public listings and support threads at the time of writing ({{lastUpdated}}). Plugins change, so verify before deciding.</p>
+          <div class="table-wrap">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col" class="ours">StockLedger Free</th>
+                  <th scope="col">BEAR Bulk Editor (free)</th>
+                  <th scope="col">Stock Manager for WooCommerce</th>
+                  <th scope="col">SA Bulk Editor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">Unlimited</span></td><td><span class="no">Limited to 10 in the free version</span></td><td>Unlimited</td><td>Unlimited</td></tr>
+                <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Yes, atomic snapshot (last 10 batches)</span></td><td>Partial / per field</td><td><span class="no">No</span></td><td>Limited</td></tr>
+                <tr><th scope="row">Clean sale-price revert</th><td class="ours"><span class="yes">Restores price, sale price and dates</span></td><td>Manual</td><td>Manual</td><td>Users report failed reverts on some variations</td></tr>
+                <tr><th scope="row">Admin nag banners</th><td class="ours"><span class="yes">None</span></td><td>Upgrade prompts</td><td><span class="no">Persistent banners reported</span></td><td>Upgrade prompts</td></tr>
+                <tr><th scope="row">HPOS compatible</th><td class="ours"><span class="yes">Native</span></td><td>Check listing</td><td>Check listing</td><td>Check listing</td></tr>
+                <tr><th scope="row">External calls (free version)</th><td class="ours"><span class="yes">None</span></td><td>Check listing</td><td>Check listing</td><td>Check listing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">BEAR covers far more field types (descriptions, attributes, meta fields, images) with filters for nearly every one. If you need those in bulk, its Pro version may suit you better; StockLedger deliberately focuses on high-stakes SKU, price and stock edits. See our <a href="{{base}}stockledger/bear-bulk-editor-alternative/">honest BEAR comparison</a>.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="sl-pricing" id="pricing">
+        <div class="container">
+          <h2 id="sl-pricing">Pricing</h2>
+          <div class="pricing">
+            <div class="card">
+              <h3>Free</h3>
+              <p class="price">$0</p>
+              <ul class="check-list">
+                <li>Simple products, no per-batch cap (50, 100 or 200 per page)</li>
+                <li>Keyboard-navigable spreadsheet grid: SKU, prices, stock, stock status, backorders</li>
+                <li>Bulk formulas: regular price ± amount or %, sale % off, stock +/−/set, clear sale</li>
+                <li>CSV export of the current table view</li>
+                <li>Atomic snapshots with 1-click undo of your last 10 batches</li>
+                <li>HPOS native, zero external calls, no nag banners, nothing locked</li>
+              </ul>
+              <a class="btn btn-secondary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download from WordPress.org</a>
+            </div>
+            <div class="card plan-pro">
+              <h3>Pro <span class="badge">For busy stores</span></h3>
+              <p class="price">{{stockledger.price}}</p>
+              <ul class="check-list">
+                <li>Everything in Free</li>
+                <li>Bulk variation editing (rows like <em>Size: M · Color: Black</em>), snapshotted and undoable</li>
+                <li>Scheduled sale campaigns with guaranteed auto-revert to the exact pre-campaign prices and dates</li>
+                <li>Unlimited snapshot history, per-product diff viewer and CSV audit log export</li>
+                <li>Separate add-on plugin: updates &amp; email support while subscribed, cancel anytime</li>
+              </ul>
+              <a class="btn btn-primary" href="{{stockledger.gumroadUrl}}" rel="noopener">Buy Pro, {{stockledger.price}}</a>
+            </div>
+          </div>
+          <div class="guarantee">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" class="svg-brand" /><path d="M16 24l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <p><strong>14-day no-questions-asked refund.</strong> Email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a> or reply to your Gumroad receipt. If Pro lapses, Pro features switch off but every Free feature keeps working, every snapshot stays in your database, and any running campaign still reverts on schedule. <a href="{{base}}refunds/">Refund policy</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sl-faq">
+        <div class="narrow faq">
+          <h2 id="sl-faq">FAQ</h2>
+          <details><summary>What exactly does "guaranteed undo" restore?</summary><p>For every product in a batch (and every variation, with Pro), StockLedger stores the SKU, regular price, sale price, sale start/end dates, manage-stock flag, stock quantity, stock status and backorders setting in one database transaction <em>before</em> anything is written. Undo writes those exact snapshot values back through WooCommerce's product CRUD and logs the undo as its own snapshot, so the undo can be reversed too.</p></details>
+          <details><summary>What if a product was edited elsewhere after my batch?</summary><p>Undo still restores the exact snapshot values, and its confirmation tells you how many products had been modified elsewhere since the original batch, so you know which later edits were rolled back. Because the undo is its own snapshot, you can reverse it if you need those later edits back. Products deleted in the meantime are skipped and counted.</p></details>
+          <details><summary>How many batches can I undo?</summary><p>The Snapshots &amp; 1-Click Undo panel shows your last 10 batches, each reversible with one click. Every snapshot stays in your WordPress database; developers can change the visible limit with the <code>slbe_snapshot_history_limit</code> filter. Pro lifts the limit to unlimited history with per-product diffs and a CSV audit log export.</p></details>
+          <details><summary>Can I edit variable products and variations?</summary><p>Variations are a Pro feature. With the Pro add-on, variable products appear in the grid with expandable child rows labelled by attribute (for example <em>Size: M · Color: Black</em>), and every variation edit is protected by the same atomic snapshots and 1-click undo. The free plugin edits simple products.</p></details>
+          <details><summary>Does it work with HPOS?</summary><p>Yes. StockLedger declares compatibility with High-Performance Order Storage and writes products only through WooCommerce CRUD classes, never direct SQL on order or product tables. It never touches orders at all.</p></details>
+          <details><summary>Does the free version phone home?</summary><p>No. StockLedger Free makes zero external HTTP requests. The Pro add-on only contacts Gumroad to verify your license key, at most once every 24 hours. See the <a href="{{base}}stockledger/privacy/">privacy policy</a>.</p></details>
+          <details><summary>What happens when my Pro year ends?</summary><p>Nothing breaks. Pro features (variation editing, new campaigns, unlimited history) switch off and you keep every Free feature. Campaigns that are already running still end and revert on schedule, because end-and-revert never depends on the license, and deactivating Pro reverts running campaigns first. Every snapshot stays in your database. No locked products, no hostage data.</p></details>
+          <details><summary>How big a catalogue can it handle?</summary><p>There is no product cap. The grid pages through your catalogue 50, 100 or 200 rows at a time so it stays fast on large stores. Each save is one atomic batch: the snapshot is written first, and if a product fails to save mid-batch, the products already written are restored automatically. A write lock stops two batches from running at the same time. Pro's scheduled campaigns run in the background through WooCommerce Action Scheduler (or WP-Cron), so you don't need to keep the page open.</p></details>
+          <details><summary>Can I test it on staging first?</summary><p>Yes, and we recommend it. A Pro license can be activated on a staging site and your production site at the same time.</p></details>
+        </div>
+      </section>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">GridMint · Chrome extension</span>
+            <h1>Export any HTML table to CSV or Excel. In one click. On your machine.</h1>
+            <p class="lead">
+              GridMint finds the HTML tables <em>and</em> modern div-based ARIA data grids on the page you are looking at
+              and turns them into clean spreadsheets. Merged cells line up, leading zeros stay put, and nothing is sent
+              anywhere.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add to Chrome, free</a>
+              <a class="btn btn-secondary" href="{{gridmint.gumroadUrl}}" rel="noopener">Get Pro, {{gridmint.price}}</a>
+            </div>
+            <ul class="pills" aria-label="Highlights">
+              <li class="pill">Unlimited free CSV rows</li>
+              <li class="pill">Zero telemetry</li>
+              <li class="pill">No subscription</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <svg viewBox="0 0 480 300" role="img" aria-labelledby="gm-flow-title">
+              <title id="gm-flow-title">GridMint flow: web page table, click GridMint, download CSV or XLSX, all inside the browser</title>
+              <rect x="10" y="10" width="460" height="280" rx="14" class="svg-soft" />
+              <text x="30" y="38" class="svg-small">Inside your browser</text>
+              <rect x="30" y="56" width="150" height="120" rx="10" class="svg-bg" />
+              <g class="svg-line" stroke-width="1.5"><rect x="42" y="72" width="126" height="90" /><line x1="42" y1="94" x2="168" y2="94" /><line x1="42" y1="116" x2="168" y2="116" /><line x1="42" y1="138" x2="168" y2="138" /><line x1="84" y1="72" x2="84" y2="162" /><line x1="126" y1="72" x2="126" y2="162" /></g>
+              <rect x="42" y="72" width="126" height="22" class="svg-brand" opacity="0.2" />
+              <text x="105" y="196" text-anchor="middle" class="svg-label">1 · Any web table</text>
+              <path d="M190 116h50" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" />
+              <path d="M232 106l10 10-10 10" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="252" y="86" width="60" height="60" rx="14" class="svg-brand" />
+              <path d="M266 116l10 10 20-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="282" y="196" text-anchor="middle" class="svg-label">2 · Click</text>
+              <path d="M322 116h40" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" />
+              <path d="M354 106l10 10-10 10" class="svg-stroke-brand" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="372" y="62" width="80" height="40" rx="8" class="svg-bg" /><text x="412" y="87" text-anchor="middle" class="svg-label">.csv</text>
+              <rect x="372" y="112" width="80" height="40" rx="8" class="svg-bg" /><text x="412" y="137" text-anchor="middle" class="svg-label">.xlsx</text>
+              <text x="412" y="196" text-anchor="middle" class="svg-label">3 · Download</text>
+              <rect x="30" y="224" width="420" height="44" rx="22" class="svg-tint" />
+              <text x="240" y="251" text-anchor="middle" class="svg-label">0 bytes of page data sent to any server</text>
+            </svg>
+            <figcaption>Detection, cleanup and file generation all run locally in the extension.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-heading">
+        <div class="container">
+          <h2 id="features-heading">What GridMint does</h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>Finds tables and data grids</h3>
+              <p>Detects semantic HTML <code>&lt;table&gt;</code> elements <em>and</em> div-based ARIA data grids (<code>role="grid"</code>, <code>role="table"</code>, <code>role="treegrid"</code>) used by modern web apps. Hover a table in the list to highlight it on the page. Hidden and layout-only tables are skipped.</p>
+            </div>
+            <div class="card">
+              <h3>Cleans as it copies</h3>
+              <p>Resolves <code>colspan</code>/<code>rowspan</code> so columns line up, skips hidden rows and cells, reads the current values of inputs, selects and checkboxes, trims whitespace, strips empty rows, and keeps or strips link URLs, your choice.</p>
+            </div>
+            <div class="card">
+              <h3>CSV, TSV or Markdown, free</h3>
+              <p>Download CSV with unlimited rows, Copy TSV to paste straight into Google Sheets or Excel, or Copy Markdown for docs, tickets and READMEs.</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge">Pro</span> Typed .xlsx</h3>
+              <p>Currencies, percentages, dates and booleans become real Excel values, with a bold frozen header row and auto-fit column widths. Leading-zero codes and long SKUs stay text so Excel can't mangle them.</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge">Pro</span> Multi-page &amp; infinite scroll</h3>
+              <p>Auto-captures tables split across pages (it clicks <em>Next</em> for you) or loaded by infinite scroll, and merges them into one file, keeping the first header and dropping rows it has already seen.</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge">Pro</span> Combine tables &amp; templates</h3>
+              <p>Merge several tables into one sheet or a multi-sheet .xlsx workbook. Save per-site templates with your preferred table, column order, renames, visibility and export settings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="compare-heading">
+        <div class="container">
+          <h2 id="compare-heading">How GridMint compares</h2>
+          <p class="muted">
+            Based on each vendor's publicly listed plans at the time of writing ({{lastUpdated}}). Prices change, so
+            please check their sites before deciding.
+          </p>
+          <div class="table-wrap">
+            <table class="compare">
+              <caption class="muted small">GridMint vs Table Capture vs Simplescraper</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col" class="ours">GridMint</th>
+                  <th scope="col">Table Capture</th>
+                  <th scope="col">Simplescraper</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Paid plan price</th>
+                  <td class="ours"><strong>{{gridmint.price}}</strong></td>
+                  <td>Recurring subscription for Pro features</td>
+                  <td>Paid plans from about $39/mo</td>
+                </tr>
+                <tr>
+                  <th scope="row">Free CSV export</th>
+                  <td class="ours"><span class="yes">Unlimited rows</span></td>
+                  <td>Limited in the free tier</td>
+                  <td>Limited by monthly credits</td>
+                </tr>
+                <tr>
+                  <th scope="row">Telemetry / analytics in the extension</th>
+                  <td class="ours"><span class="yes">None</span></td>
+                  <td>See their privacy policy</td>
+                  <td>Cloud account required</td>
+                </tr>
+                <tr>
+                  <th scope="row">Where data is processed</th>
+                  <td class="ours"><span class="yes">100% in your browser</span></td>
+                  <td>In the browser</td>
+                  <td>Cloud scraping for most features</td>
+                </tr>
+                <tr>
+                  <th scope="row">Account needed</th>
+                  <td class="ours"><span class="yes">No</span></td>
+                  <td>For Pro</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Best for</th>
+                  <td class="ours">Grabbing tables you can already see, privately</td>
+                  <td>Table copying with Google Sheets integration</td>
+                  <td>Scheduled, large-scale scraping recipes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">
+            Honest note: if you need scheduled cloud scraping or crawling across thousands of URLs, a tool like
+            Simplescraper is built for that and GridMint is not. Read the
+            <a href="{{base}}gridmint/table-capture-alternative/">full Table Capture comparison</a>.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="pricing-heading" id="pricing">
+        <div class="container">
+          <h2 id="pricing-heading">Pricing</h2>
+          <div class="pricing">
+            <div class="card">
+              <h3>Free</h3>
+              <p class="price">$0</p>
+              <ul class="check-list">
+                <li>Unlimited CSV rows and tables</li>
+                <li>HTML tables and ARIA data grids</li>
+                <li>Copy TSV for Sheets or Excel, Copy Markdown</li>
+                <li>Merged-cell, hidden-row, form-value, whitespace, empty-row and link cleanup</li>
+                <li>No account, no telemetry</li>
+              </ul>
+              <a class="btn btn-secondary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add to Chrome</a>
+            </div>
+            <div class="card plan-pro">
+              <h3>Pro <span class="badge">Most popular</span></h3>
+              <p class="price">{{gridmint.price}}</p>
+              <ul class="check-list">
+                <li>Everything in Free</li>
+                <li>Typed .xlsx: currencies, percentages, dates, booleans, bold frozen header, auto-fit widths</li>
+                <li>Leading-zero and long-SKU protection</li>
+                <li>Multi-page &amp; infinite-scroll auto-capture</li>
+                <li>Combine tables into one sheet or a multi-sheet workbook</li>
+                <li>Per-site templates: preferred table, column order, renames, visibility, export settings</li>
+                <li>All 1.x updates included</li>
+              </ul>
+              <a class="btn btn-primary" href="{{gridmint.gumroadUrl}}" rel="noopener">Buy Pro, {{gridmint.price}}</a>
+            </div>
+          </div>
+          <div class="guarantee">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" class="svg-brand" /><path d="M16 24l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <p><strong>14-day no-questions-asked refund.</strong> If GridMint Pro isn't right for you, reply to your Gumroad receipt or email <a href="mailto:{{supportEmail}}">{{supportEmail}}</a> within 14 days. <a href="{{base}}refunds/">Refund policy</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <div class="narrow faq">
+          <h2 id="faq-heading">FAQ</h2>
+          <details>
+            <summary>Does GridMint send the pages I visit or the tables I export anywhere?</summary>
+            <p>No. Detection, cleanup and file creation happen inside the extension. The only network request GridMint can make is to <code>api.gumroad.com</code> to verify a Pro license key you entered (then about once a week). Details are in the <a href="{{base}}gridmint/privacy/">privacy policy</a>.</p>
+          </details>
+          <details>
+            <summary>Is the free plan really unlimited?</summary>
+            <p>Yes. CSV download, Copy TSV and Copy Markdown have no row cap, no daily quota and no watermark. Pro adds typed Excel files, multi-page and infinite-scroll capture, combined tables and per-site templates.</p>
+          </details>
+          <details>
+            <summary>Is Pro a subscription?</summary>
+            <p>No. Pro is {{gridmint.price}}. You pay once and keep the version you bought plus all 1.x updates.</p>
+          </details>
+          <details>
+            <summary>Which browsers are supported?</summary>
+            <p>Google Chrome and Chromium-based browsers that install from the Chrome Web Store, such as Edge and Brave.</p>
+          </details>
+          <details>
+            <summary>Can it scrape sites that load tables with JavaScript?</summary>
+            <p>Yes. GridMint reads the rendered page, including div-based data grids marked up with ARIA roles, so whatever table you can see, it can export. With Pro it can also click through <em>Next</em> pages or scroll an infinite list in the tab you're on. It does not crawl other URLs in the background.</p>
+          </details>
+          <details>
+            <summary>Just need to convert a CSV you already have?</summary>
+            <p>Try our free <a href="{{base}}tools/csv-to-xlsx/">CSV to XLSX converter</a>. It runs entirely in your browser too.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <!--ck:footer-->
+  </body>
+</html>

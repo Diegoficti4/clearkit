@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--ck:head-->
+  </head>
+  <body>
+    <!--ck:header-->
+    <main id="main">
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">Free tool · runs in your browser</span>
+          <h1>CSV to Excel (.xlsx) converter &amp; cleaner</h1>
+          <p class="lead">
+            Drop a CSV or TSV file, or paste the data. We detect the delimiter, clean blank rows and stray spaces, turn
+            numbers, currencies, percentages and dates into real Excel values, and keep leading-zero IDs exactly as
+            they are. Your file is never uploaded.
+          </p>
+          <ul class="pills" aria-label="Privacy">
+            <li class="pill">0 uploads</li>
+            <li class="pill">Works offline once loaded</li>
+            <li class="pill">No sign-up</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="input-heading">
+        <div class="container tool-grid">
+          <div class="card">
+            <h2 id="input-heading">1. Add your data</h2>
+            <div id="dropzone" class="dropzone">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V12m0 0l-8 8m8-8l8 8" class="svg-stroke-brand" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M10 30v6a2 2 0 002 2h24a2 2 0 002-2v-6" class="svg-stroke-muted" stroke-width="3" stroke-linecap="round" /></svg>
+              <p><strong>Drag &amp; drop a .csv, .tsv or .txt file here</strong></p>
+              <label class="btn btn-secondary" for="file-input">Choose a file</label>
+              <input id="file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" />
+            </div>
+            <p class="muted small">…or paste CSV / TSV below:</p>
+            <label for="csv-input" class="small">Pasted data</label>
+            <textarea id="csv-input" spellcheck="false" placeholder="sku,name,price&#10;00123,Mug,$12.50"></textarea>
+            <div class="cta-row">
+              <button id="sample-btn" class="btn btn-secondary" type="button">Load sample</button>
+              <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Options</h2>
+            <div class="options">
+              <label>Delimiter
+                <select id="opt-delimiter">
+                  <option value="auto" selected>Auto-detect</option>
+                  <option value=",">Comma ( , )</option>
+                  <option value=";">Semicolon ( ; )</option>
+                  <option value="tab">Tab</option>
+                </select>
+              </label>
+              <label>Decimal separator
+                <select id="opt-decimal">
+                  <option value="auto" selected>Auto (comma for ; files)</option>
+                  <option value=".">Point: 1,234.56</option>
+                  <option value=",">Comma: 1.234,56</option>
+                </select>
+              </label>
+            </div>
+            <div class="options">
+              <label class="checkbox"><input id="opt-header" type="checkbox" checked /> First row is a header</label>
+              <label class="checkbox"><input id="opt-blank" type="checkbox" checked /> Remove blank rows</label>
+              <label class="checkbox"><input id="opt-trim" type="checkbox" checked /> Trim whitespace</label>
+            </div>
+            <h2>3. Download</h2>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <button id="download-btn" class="btn btn-primary" type="button" disabled>Download .xlsx</button>
+            <p class="small muted">The workbook has a bold, frozen header row and auto-sized columns, and it's generated 100% in your browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview-section" aria-labelledby="preview-heading" hidden>
+        <div class="container">
+          <h2 id="preview-heading">Preview</h2>
+          <ul id="stats" class="stats muted small"></ul>
+          <div class="table-wrap preview-wrap">
+            <table id="preview-table"></table>
+          </div>
+          <p class="small muted">The tag under each column name shows how it will be stored in Excel. "id · kept as text" means leading zeros or long codes are protected from being rounded or stripped.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="gridmint-cta">
+        <div class="narrow">
+          <div class="card card-cta">
+            <span class="badge">From the makers of this tool</span>
+            <h2 id="gridmint-cta">Exporting tables straight from websites?</h2>
+            <p class="lead">
+              Skip copy-pasting CSVs — grab any web table or ARIA grid in 1 click with
+              <a href="{{base}}gridmint/">GridMint</a>.
+            </p>
+            <ul class="check-list">
+              <li>Detects HTML <code>&lt;table&gt;</code> elements and div-based data grids (<code>role="grid"</code>, <code>role="table"</code>)</li>
+              <li>Free: unlimited CSV rows, Copy TSV and Copy Markdown, with merged cells, hidden rows and form values handled for you</li>
+              <li>Pro ({{gridmint.price}}, no subscription): typed .xlsx with leading-zero and long-SKU protection, plus multi-page and infinite-scroll capture</li>
+            </ul>
+            <p class="small muted">Same privacy rules as this page: everything runs in your browser and nothing is uploaded.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome, free</a>
+              <a class="btn btn-secondary" href="{{base}}gridmint/">See how it works</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <div class="narrow">
+          <h2 id="how-heading">What the converter does</h2>
+          <ul class="check-list">
+            <li><strong>Delimiter detection:</strong> comma, semicolon or tab, ignoring separators inside quoted fields.</li>
+            <li><strong>UTF-8 handling:</strong> strips the byte-order mark and falls back to Windows-1252 for legacy Excel exports so accents and € signs survive.</li>
+            <li><strong>Type inference per column:</strong> numbers (including <code>1,234.56</code> and <code>1.234,56</code>), currencies ($, €, £), percentages, ISO and common dates, and TRUE/FALSE.</li>
+            <li><strong>ID protection:</strong> values like <code>00123</code> or 16+ digit codes stay as text, so Excel can't drop zeros or round them.</li>
+            <li><strong>Ambiguous dates stay honest:</strong> if a column mixes 25/12 and 12/25 formats, it is left as text instead of guessed.</li>
+          </ul>
+          <p class="small muted tool-footnote">
+            Run a WooCommerce store? <a href="{{base}}stockledger/">StockLedger</a> bulk edits SKUs, prices and stock
+            in a spreadsheet grid, with 1-click guaranteed undo of every batch.
+          </p>
+        </div>
+      </section>
+    </main>
+    <!--ck:footer-->
+    <script type="module" src="{{src}}/tools/csv-to-xlsx.ts"></script>
+  </body>
+</html>
