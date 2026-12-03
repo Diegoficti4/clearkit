@@ -12,13 +12,13 @@
             <span class="eyebrow">StockLedger · WooCommerce plugin</span>
             <h1>Bulk edit your WooCommerce store. Undo any batch in one click.</h1>
             <p class="lead">
-              Change SKUs, prices, sale prices and stock across your whole catalogue in a keyboard-friendly spreadsheet
-              grid. StockLedger snapshots every value before it writes, so if a batch goes wrong you can roll it back
-              exactly as it was.
+              Change SKUs, prices, sale prices and stock across your whole catalogue in a fast, keyboard-driven
+              spreadsheet grid, with no product cap. StockLedger snapshots every value before it writes, so a bad batch
+              is one click from exactly how it was.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Get StockLedger Free</a>
-              <a class="btn btn-secondary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get Pro, {{stockledger.price}}</a>
+              <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download StockLedger Free</a>
+              <a class="btn btn-secondary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get StockLedger Pro — {{stockledger.price}}</a>
             </div>
             <ul class="pills" aria-label="Highlights">
               <li class="pill"><span class="badge">HPOS native</span></li>
@@ -77,8 +77,8 @@
 
       <section id="compare" aria-labelledby="sl-compare">
         <div class="container">
-          <h2 id="sl-compare">How StockLedger compares</h2>
-          <p class="muted">Based on the free versions' public listings and support threads at the time of writing ({{lastUpdated}}). Plugins change, so verify before deciding.</p>
+          <h2 id="sl-compare">Why stores switch to StockLedger</h2>
+          <p class="muted">Competitor details come from the free versions' public listings and support threads as of {{lastUpdated}}.</p>
           <div class="table-wrap">
             <table class="compare">
               <thead>
@@ -91,16 +91,25 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">Unlimited</span></td><td><span class="no">Limited to 10 in the free version</span></td><td>Unlimited</td><td>Unlimited</td></tr>
-                <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Yes, atomic snapshot (last 10 batches)</span></td><td>Partial / per field</td><td><span class="no">No</span></td><td>Limited</td></tr>
-                <tr><th scope="row">Clean sale-price revert</th><td class="ours"><span class="yes">Restores price, sale price and dates</span></td><td>Manual</td><td>Manual</td><td>Users report failed reverts on some variations</td></tr>
-                <tr><th scope="row">Admin nag banners</th><td class="ours"><span class="yes">None</span></td><td>Upgrade prompts</td><td><span class="no">Persistent banners reported</span></td><td>Upgrade prompts</td></tr>
-                <tr><th scope="row">HPOS compatible</th><td class="ours"><span class="yes">Native</span></td><td>Check listing</td><td>Check listing</td><td>Check listing</td></tr>
-                <tr><th scope="row">External calls (free version)</th><td class="ours"><span class="yes">None</span></td><td>Check listing</td><td>Check listing</td><td>Check listing</td></tr>
+                <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">No cap</span>, 50/100/200 per page</td><td><span class="no">Capped at 10 in the free version</span></td><td>Unlimited</td><td>Unlimited</td></tr>
+                <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Last 10 batches</span> (unlimited in Pro)</td><td>Partial / per field</td><td><span class="no">No</span></td><td>Limited</td></tr>
+                <tr><th scope="row">Clean sale-price revert</th><td class="ours"><span class="yes">Exact price, sale price &amp; dates restored</span></td><td>Manual</td><td>Manual</td><td>Users report failed reverts on some variations</td></tr>
+                <tr><th scope="row">wp-admin nag banners</th><td class="ours"><span class="yes">Zero</span></td><td>Upgrade prompts</td><td><span class="no">Persistent banners reported</span></td><td>Upgrade prompts</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="small muted">BEAR covers far more field types (descriptions, attributes, meta fields, images) with filters for nearly every one. If you need those in bulk, its Pro version may suit you better; StockLedger deliberately focuses on high-stakes SKU, price and stock edits. See our <a href="{{base}}stockledger/bear-bulk-editor-alternative/">honest BEAR comparison</a>.</p>
+          <h3>What every StockLedger batch gets</h3>
+          <ul class="check-list">
+            <li><strong>Fast inline grid:</strong> edit SKU, prices, stock, stock status and backorders in place; arrow keys, Enter and Tab move between cells.</li>
+            <li><strong>Atomic pre-write snapshots:</strong> exact before-values are saved before a single product is written.</li>
+            <li><strong>Automatic mid-write rollback:</strong> if a product fails to save mid-batch, the products already written are restored automatically.</li>
+            <li><strong>Scheduled sale campaigns (Pro):</strong> start and end on schedule, then revert to the exact pre-sale prices and dates.</li>
+            <li><strong>HPOS native</strong> and <strong>zero external calls in Free</strong>: no license key, no phoning home, nothing locked.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download StockLedger Free</a>
+            <a class="btn btn-secondary" href="{{base}}stockledger/bear-bulk-editor-alternative/">See the full BEAR comparison</a>
+          </div>
         </div>
       </section>
 
@@ -119,7 +128,7 @@
                 <li>Atomic snapshots with 1-click undo of your last 10 batches</li>
                 <li>HPOS native, zero external calls, no nag banners, nothing locked</li>
               </ul>
-              <a class="btn btn-secondary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download from WordPress.org</a>
+              <a class="btn btn-secondary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download StockLedger Free</a>
             </div>
             <div class="card plan-pro">
               <h3>Pro <span class="badge">For busy stores</span></h3>
@@ -131,7 +140,7 @@
                 <li>Unlimited snapshot history, per-product diff viewer and CSV audit log export</li>
                 <li>Separate add-on plugin: updates &amp; email support while subscribed, cancel anytime</li>
               </ul>
-              <a class="btn btn-primary" href="{{stockledger.gumroadUrl}}" rel="noopener">Buy Pro, {{stockledger.price}}</a>
+              <a class="btn btn-primary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get StockLedger Pro — {{stockledger.price}}</a>
             </div>
           </div>
           <div class="guarantee">

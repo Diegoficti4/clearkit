@@ -46,14 +46,14 @@
     {
       "route": "gridmint/table-capture-alternative/",
       "title": "Table Capture Free Alternative — No-subscription HTML table exporter",
-      "description": "Looking for a Table Capture free alternative? An honest comparison with GridMint, a no-subscription HTML table exporter with unlimited free CSV rows.",
+      "description": "Switching from Table Capture? GridMint exports unlimited free CSV, TSV and Markdown from any web table or ARIA grid. Typed Excel for $19 once, no subscription.",
       "schema": "gridmint",
       "priority": "0.8"
     },
     {
       "route": "gridmint/export-html-table-to-excel/",
       "title": "How to Export an HTML Table to Excel Without a Subscription",
-      "description": "Four practical ways to export an HTML table to Excel without paying a subscription: copy-paste, Excel's From Web import, Google Sheets IMPORTHTML and GridMint.",
+      "description": "Export any HTML table to Excel in one click, even on logged-in dashboards and JavaScript grids, without broken leading zeros. Plus the free manual methods and where they fail.",
       "schema": null,
       "priority": "0.8"
     },
@@ -74,14 +74,14 @@
     {
       "route": "stockledger/bear-bulk-editor-alternative/",
       "title": "BEAR Bulk Editor Free Alternative Without the 10 Product Limit",
-      "description": "An honest look at BEAR Bulk Editor's free tier limits and how StockLedger Free bulk edits WooCommerce SKUs, prices and stock in a spreadsheet grid with no product cap and a guaranteed undo.",
+      "description": "Outgrown BEAR's 10-product free limit? StockLedger Free bulk edits WooCommerce SKUs, prices and stock with no product cap, no nag banners and 1-click undo of every batch.",
       "schema": "stockledger",
       "priority": "0.8"
     },
     {
       "route": "stockledger/woocommerce-bulk-sale-revert/",
       "title": "How to Safely Bulk Edit WooCommerce Sale Prices and Revert Them",
-      "description": "A practical guide to running a WooCommerce sale in bulk and reverting it cleanly afterwards: snapshots, scheduled dates, verification and rollback.",
+      "description": "Run a WooCommerce sale in bulk and revert every price and sale date exactly: snapshots, scheduled dates, verification and 1-click rollback.",
       "schema": null,
       "priority": "0.8"
     },

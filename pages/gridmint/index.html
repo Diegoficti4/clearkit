@@ -10,20 +10,20 @@
         <div class="container hero-grid">
           <div>
             <span class="eyebrow">GridMint · Chrome extension</span>
-            <h1>Export any HTML table to CSV or Excel. In one click. On your machine.</h1>
+            <h1>Any web table to a clean spreadsheet in one click. No subscription, no uploads.</h1>
             <p class="lead">
-              GridMint finds the HTML tables <em>and</em> modern div-based ARIA data grids on the page you are looking at
-              and turns them into clean spreadsheets. Merged cells line up, leading zeros stay put, and nothing is sent
-              anywhere.
+              GridMint grabs the HTML tables <em>and</em> the div-based ARIA data grids that modern dashboards use, right
+              from the page you're on, including pages behind your login. Merged cells line up, leading zeros survive,
+              and your data never leaves your browser.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add to Chrome, free</a>
-              <a class="btn btn-secondary" href="{{gridmint.gumroadUrl}}" rel="noopener">Get Pro, {{gridmint.price}}</a>
+              <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+              <a class="btn btn-secondary" href="{{gridmint.gumroadUrl}}" rel="noopener">Unlock Pro — {{gridmint.price}}</a>
             </div>
             <ul class="pills" aria-label="Highlights">
-              <li class="pill">Unlimited free CSV rows</li>
+              <li class="pill">Unlimited free CSV, TSV &amp; Markdown</li>
               <li class="pill">Zero telemetry</li>
-              <li class="pill">No subscription</li>
+              <li class="pill">Pay once, never monthly</li>
             </ul>
           </div>
           <figure class="figure">
@@ -55,22 +55,22 @@
 
       <section aria-labelledby="features-heading">
         <div class="container">
-          <h2 id="features-heading">What GridMint does</h2>
+          <h2 id="features-heading">Everything you need to get data out of the browser</h2>
           <div class="grid-3">
             <div class="card">
-              <h3>Finds tables and data grids</h3>
+              <h3>Finds the tables other methods miss</h3>
               <p>Detects semantic HTML <code>&lt;table&gt;</code> elements <em>and</em> div-based ARIA data grids (<code>role="grid"</code>, <code>role="table"</code>, <code>role="treegrid"</code>) used by modern web apps. Hover a table in the list to highlight it on the page. Hidden and layout-only tables are skipped.</p>
             </div>
             <div class="card">
-              <h3>Cleans as it copies</h3>
+              <h3>Clean data, not a copy-paste mess</h3>
               <p>Resolves <code>colspan</code>/<code>rowspan</code> so columns line up, skips hidden rows and cells, reads the current values of inputs, selects and checkboxes, trims whitespace, strips empty rows, and keeps or strips link URLs, your choice.</p>
             </div>
             <div class="card">
-              <h3>CSV, TSV or Markdown, free</h3>
-              <p>Download CSV with unlimited rows, Copy TSV to paste straight into Google Sheets or Excel, or Copy Markdown for docs, tickets and READMEs.</p>
+              <h3>CSV, TSV &amp; Markdown, free forever</h3>
+              <p>Download CSV with unlimited rows, Copy TSV and paste straight into Google Sheets or Excel with one click, or Copy Markdown for docs, tickets and READMEs. No row caps, no daily quota, no watermark.</p>
             </div>
             <div class="card">
-              <h3><span class="badge">Pro</span> Typed .xlsx</h3>
+              <h3><span class="badge">Pro</span> Typed .xlsx, zero broken zeros</h3>
               <p>Currencies, percentages, dates and booleans become real Excel values, with a bold frozen header row and auto-fit column widths. Leading-zero codes and long SKUs stay text so Excel can't mangle them.</p>
             </div>
             <div class="card">
@@ -87,10 +87,10 @@
 
       <section aria-labelledby="compare-heading">
         <div class="container">
-          <h2 id="compare-heading">How GridMint compares</h2>
+          <h2 id="compare-heading">Why switch to GridMint</h2>
           <p class="muted">
-            Based on each vendor's publicly listed plans at the time of writing ({{lastUpdated}}). Prices change, so
-            please check their sites before deciding.
+            Pay {{gridmint.price}} once instead of renting a table exporter every month. Competitor pricing and limits
+            come from their public plans as of {{lastUpdated}}.
           </p>
           <div class="table-wrap">
             <table class="compare">
@@ -105,49 +105,43 @@
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Paid plan price</th>
-                  <td class="ours"><strong>{{gridmint.price}}</strong></td>
-                  <td>Recurring subscription for Pro features</td>
-                  <td>Paid plans from about $39/mo</td>
+                  <th scope="row">What Pro costs</th>
+                  <td class="ours"><span class="yes"><strong>{{gridmint.price}}</strong></span>, pay once</td>
+                  <td>Recurring subscription</td>
+                  <td>Monthly plans from about $39/mo</td>
                 </tr>
                 <tr>
-                  <th scope="row">Free CSV export</th>
-                  <td class="ours"><span class="yes">Unlimited rows</span></td>
-                  <td>Limited in the free tier</td>
-                  <td>Limited by monthly credits</td>
+                  <th scope="row">Free CSV, TSV &amp; Markdown</th>
+                  <td class="ours"><span class="yes">Unlimited</span>, no row cap or daily quota</td>
+                  <td>Limited free tier</td>
+                  <td>Capped by monthly credits</td>
                 </tr>
                 <tr>
-                  <th scope="row">Telemetry / analytics in the extension</th>
-                  <td class="ours"><span class="yes">None</span></td>
-                  <td>See their privacy policy</td>
-                  <td>Cloud account required</td>
-                </tr>
-                <tr>
-                  <th scope="row">Where data is processed</th>
-                  <td class="ours"><span class="yes">100% in your browser</span></td>
-                  <td>In the browser</td>
+                  <th scope="row">Where your data goes</th>
+                  <td class="ours"><span class="yes">Nowhere</span>: 100% local processing, zero cloud uploads</td>
+                  <td>Processed in the browser</td>
                   <td>Cloud scraping for most features</td>
                 </tr>
                 <tr>
-                  <th scope="row">Account needed</th>
-                  <td class="ours"><span class="yes">No</span></td>
+                  <th scope="row">Account required</th>
+                  <td class="ours"><span class="yes">Never</span></td>
                   <td>For Pro</td>
                   <td>Yes</td>
-                </tr>
-                <tr>
-                  <th scope="row">Best for</th>
-                  <td class="ours">Grabbing tables you can already see, privately</td>
-                  <td>Table copying with Google Sheets integration</td>
-                  <td>Scheduled, large-scale scraping recipes</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="small muted">
-            Honest note: if you need scheduled cloud scraping or crawling across thousands of URLs, a tool like
-            Simplescraper is built for that and GridMint is not. Read the
-            <a href="{{base}}gridmint/table-capture-alternative/">full Table Capture comparison</a>.
-          </p>
+          <h3>Built into every GridMint install</h3>
+          <ul class="check-list">
+            <li><strong>Detects both <code>&lt;table&gt;</code> and ARIA <code>role="grid"</code></strong> (plus <code>role="table"</code> and <code>role="treegrid"</code>), so div-based dashboards export as cleanly as classic HTML tables.</li>
+            <li><strong>Leading-zero &amp; long-SKU protection (.xlsx, Pro):</strong> codes like <code>00123</code> and numeric IDs of 12+ digits stay text, so Excel can't strip or round them.</li>
+            <li><strong>Minimal permissions:</strong> page access only through <code>activeTab</code>, when you click the icon. No <code>&lt;all_urls&gt;</code>, history, cookies or tabs permissions.</li>
+            <li><strong>Zero telemetry:</strong> no analytics, no tracking. The only network call is an optional Pro license check with Gumroad.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+            <a class="btn btn-secondary" href="{{base}}gridmint/table-capture-alternative/">See the full Table Capture comparison</a>
+          </div>
         </div>
       </section>
 
@@ -165,7 +159,7 @@
                 <li>Merged-cell, hidden-row, form-value, whitespace, empty-row and link cleanup</li>
                 <li>No account, no telemetry</li>
               </ul>
-              <a class="btn btn-secondary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add to Chrome</a>
+              <a class="btn btn-secondary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
             </div>
             <div class="card plan-pro">
               <h3>Pro <span class="badge">Most popular</span></h3>
@@ -179,7 +173,7 @@
                 <li>Per-site templates: preferred table, column order, renames, visibility, export settings</li>
                 <li>All 1.x updates included</li>
               </ul>
-              <a class="btn btn-primary" href="{{gridmint.gumroadUrl}}" rel="noopener">Buy Pro, {{gridmint.price}}</a>
+              <a class="btn btn-primary" href="{{gridmint.gumroadUrl}}" rel="noopener">Unlock Pro — {{gridmint.price}}</a>
             </div>
           </div>
           <div class="guarantee">

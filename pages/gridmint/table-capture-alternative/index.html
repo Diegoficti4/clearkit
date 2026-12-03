@@ -10,10 +10,11 @@
         <span class="eyebrow">Comparison · GridMint</span>
         <h1>A Table Capture free alternative, with no subscription</h1>
         <p class="lead">
-          Table Capture is a solid, long-running extension. If you only need to get HTML tables into CSV or Excel and
-          would rather not pay monthly for it, here's an honest look at when GridMint is the better fit and when it isn't.
+          Tired of paying every month just to get web tables into CSV or Excel? GridMint gives you unlimited free CSV,
+          TSV and Markdown exports, and unlocks typed Excel, multi-page capture and templates for {{gridmint.price}}.
+          Once. No account, no uploads.
         </p>
-        <p class="muted small">Last reviewed: {{lastUpdated}}. Competitor details come from their public listings and may have changed since.</p>
+        <p class="muted small">Last reviewed: {{lastUpdated}}. Competitor pricing comes from their public listings.</p>
 
         <h2>The short answer</h2>
         <ul class="check-list">
@@ -22,8 +23,8 @@
           <li>Everything runs locally in your browser, with zero telemetry.</li>
         </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Try GridMint free</a>
-          <a class="btn btn-secondary" href="{{base}}gridmint/#pricing">Compare plans</a>
+          <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+          <a class="btn btn-secondary" href="{{gridmint.gumroadUrl}}" rel="noopener">Unlock Pro — {{gridmint.price}}</a>
         </div>
 
         <h2>Why people look for a Table Capture alternative</h2>
@@ -41,24 +42,35 @@
               <tr><th scope="col"></th><th scope="col" class="ours">GridMint</th><th scope="col">Table Capture</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Pricing model</th><td class="ours">Free + {{gridmint.price}} Pro</td><td>Free tier + recurring Pro subscription</td></tr>
-              <tr><th scope="row">Free CSV rows</th><td class="ours"><span class="yes">Unlimited</span></td><td>Limited</td></tr>
-              <tr><th scope="row">Copy as TSV / Markdown</th><td class="ours"><span class="yes">Free</span></td><td>Check listing</td></tr>
-              <tr><th scope="row">Div-based ARIA data grids</th><td class="ours"><span class="yes">Detected</span> (<code>role="grid"</code>, <code>role="table"</code>)</td><td>Check listing</td></tr>
-              <tr><th scope="row">Native .xlsx export</th><td class="ours">Pro: typed cells, frozen header, auto-fit widths</td><td>Pro</td></tr>
-              <tr><th scope="row">Multi-page / infinite-scroll capture</th><td class="ours">Pro</td><td>Check listing</td></tr>
-              <tr><th scope="row">Google Sheets direct push</th><td class="ours"><span class="no">No</span> (copy as TSV and paste)</td><td><span class="yes">Yes</span></td></tr>
-              <tr><th scope="row">Telemetry</th><td class="ours"><span class="yes">None</span></td><td>See their policy</td></tr>
-              <tr><th scope="row">Account required</th><td class="ours"><span class="yes">No</span></td><td>For Pro</td></tr>
+              <tr><th scope="row">Pricing model</th><td class="ours"><span class="yes">Free + {{gridmint.price}} Pro</span>, never monthly</td><td>Free tier + recurring Pro subscription</td></tr>
+              <tr><th scope="row">Free CSV rows</th><td class="ours"><span class="yes">Unlimited</span>, plus free Copy TSV &amp; Copy Markdown</td><td>Limited</td></tr>
+              <tr><th scope="row">Native .xlsx export</th><td class="ours">Pro: typed cells, leading-zero &amp; SKU protection, frozen header, auto-fit widths</td><td>Pro</td></tr>
+              <tr><th scope="row">Paste to Google Sheets &amp; Excel</th><td class="ours"><span class="yes">1-click Copy TSV</span> (no Google Drive OAuth permissions needed)</td><td>Direct Sheets push requires connecting your Google account</td></tr>
+              <tr><th scope="row">Account required</th><td class="ours"><span class="yes">Never</span></td><td>For Pro</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>When you should stay with Table Capture</h2>
-        <p>Table Capture's direct Google Sheets integration is something GridMint does not offer. If your workflow is pushing tables straight into Sheets many times a day, it may well be worth the subscription. We'd rather you pick the right tool than switch and regret it.</p>
+        <h2>Built to end subscription fatigue</h2>
+        <p>GridMint never meters your exports and never bills you monthly. Here's what you get, all processed 100% locally in your browser with zero telemetry:</p>
+        <ul class="check-list">
+          <li><strong>Free, forever:</strong> unlimited CSV downloads, Copy TSV and Copy Markdown from any HTML <code>&lt;table&gt;</code> or div-based ARIA data grid (<code>role="grid"</code>, <code>role="table"</code>, <code>role="treegrid"</code>). No row cap, no daily quota, no watermark.</li>
+          <li><strong>Native .xlsx (Pro):</strong> currencies, percentages, dates and booleans become real Excel values, while leading-zero codes like <code>00123</code> and long SKUs stay text.</li>
+          <li><strong>Multi-page &amp; infinite-scroll capture (Pro):</strong> GridMint clicks <em>Next</em> or scrolls for you and merges every page into one file, dropping duplicate rows.</li>
+          <li><strong>Combine tables (Pro):</strong> merge several tables into one sheet or a multi-sheet .xlsx workbook.</li>
+          <li><strong>Per-site templates (Pro):</strong> save your preferred table, column order, renames, visibility and export settings for each site.</li>
+          <li><strong>14-day money-back guarantee:</strong> no questions asked.</li>
+        </ul>
 
-        <h2>Other no-subscription options</h2>
-        <p>You don't always need an extension at all. Our guide to <a href="{{base}}gridmint/export-html-table-to-excel/">exporting an HTML table to Excel without a subscription</a> walks through Excel's built-in <em>From Web</em> import, Google Sheets' <code>IMPORTHTML</code>, and plain copy-paste, with the pitfalls of each.</p>
+        <h2>Everything unlocked once for {{gridmint.price}}</h2>
+        <p>One payment unlocks every Pro feature plus all 1.x updates. No account, no renewal, no surprise charges.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{gridmint.gumroadUrl}}" rel="noopener">Unlock Pro — {{gridmint.price}}</a>
+          <a class="btn btn-secondary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+        </div>
+
+        <h2>Why manual Excel workarounds break</h2>
+        <p>Copy-paste, Excel's <em>From Web</em> import, and Google Sheets' <code>IMPORTHTML</code> all hit walls on logged-in dashboards, JavaScript grids, and leading-zero codes. See the full breakdown in our <a href="{{base}}gridmint/export-html-table-to-excel/">guide to exporting HTML tables to Excel without a subscription</a>.</p>
 
         <h2>Switching takes about a minute</h2>
         <ol class="steps">
@@ -70,7 +82,7 @@
         <div class="callout">
           <p><strong>Risk-free:</strong> Pro includes a <a href="{{base}}refunds/">14-day no-questions-asked refund</a>. Read exactly what the extension can access in the <a href="{{base}}gridmint/privacy/">privacy policy</a>.</p>
         </div>
-        <p class="small muted">Table Capture and Simplescraper are trademarks of their respective owners. ClearKit is not affiliated with them.</p>
+        <p class="small muted">Table Capture is a trademark of its respective owner. ClearKit is not affiliated with it.</p>
       </article>
     </main>
     <!--ck:footer-->

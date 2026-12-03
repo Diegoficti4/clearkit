@@ -10,31 +10,57 @@
         <span class="eyebrow">Guide</span>
         <h1>How to export an HTML table to Excel without a subscription</h1>
         <p class="lead">
-          Four free ways to get a table from a web page into Excel, from zero-install to one click, and the gotchas
-          (leading zeros, dates, merged cells) that bite each of them.
+          Four free ways to get a table from a web page into Excel, ranked from fastest to most fiddly, plus the gotchas
+          (leading zeros, long SKUs, dates, merged cells) that silently corrupt your data with the manual methods.
         </p>
         <p class="muted small">Updated {{lastUpdated}}</p>
+
+        <div class="callout">
+          <p><strong>Short on time?</strong> <a href="{{base}}gridmint/">GridMint</a> exports any table you can see, including logged-in dashboards and JavaScript data grids, in one click. Free CSV, TSV &amp; Markdown with no row cap; typed .xlsx with leading zeros and long SKUs intact for {{gridmint.price}}. 100% in your browser, no subscription.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+            <a class="btn btn-secondary" href="{{gridmint.gumroadUrl}}" rel="noopener">Unlock Pro — {{gridmint.price}}</a>
+          </div>
+        </div>
 
         <nav class="callout" aria-label="On this page">
           <p><strong>On this page</strong></p>
           <ol>
+            <li><a href="#extension">GridMint: the fastest 1-click way</a></li>
             <li><a href="#copy-paste">Copy and paste</a></li>
             <li><a href="#excel-from-web">Excel's "From Web" import</a></li>
             <li><a href="#google-sheets">Google Sheets IMPORTHTML</a></li>
-            <li><a href="#extension">A local browser extension</a></li>
             <li><a href="#pitfalls">Pitfalls to check before you trust the data</a></li>
           </ol>
         </nav>
 
-        <h2 id="copy-paste">1. Copy and paste</h2>
+        <h2 id="extension">1. GridMint: the fastest 1-click way (zero broken zeros or formatting)</h2>
+        <p>Browser extensions read the table <em>after</em> your browser has rendered it, so they work where the manual methods below fail: logged-in dashboards, JavaScript-heavy apps and intranets. <a href="{{base}}gridmint/">GridMint</a> does it without sending page content anywhere.</p>
+        <ol class="steps">
+          <li>Open the page and click the GridMint icon. Hover a table in the list to highlight it on the page.</li>
+          <li>Click <strong>Download CSV</strong> or <strong>Copy TSV</strong> (free, unlimited rows), or <strong>Export .xlsx</strong> with Pro.</li>
+          <li>Open the file in Excel. Done.</li>
+        </ol>
+        <ul>
+          <li><strong>Finds what others miss:</strong> semantic HTML <code>&lt;table&gt;</code> elements <em>and</em> the div-based ARIA data grids (<code>role="grid"</code>, <code>role="table"</code>, <code>role="treegrid"</code>) many dashboards use instead.</li>
+          <li><strong>Cleans as it copies:</strong> resolves <code>colspan</code>/<code>rowspan</code>, skips hidden rows, reads form values, trims whitespace and drops empty rows. No fonts, colours or stray links.</li>
+          <li><strong>Zero broken zeros (Pro .xlsx):</strong> currencies, percentages, dates and booleans become real Excel values, while codes like <code>00123</code> and long SKUs stay text so Excel can't mangle them. {{gridmint.price}}, no subscription.</li>
+          <li><strong>Private:</strong> 100% local processing, zero telemetry, no account.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Add GridMint to Chrome — Free</a>
+          <a class="btn btn-secondary" href="{{base}}gridmint/privacy/">What it can access</a>
+        </div>
+
+        <h2 id="copy-paste">2. Copy and paste</h2>
         <p>Select the table with your mouse, press <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd>+<kbd>C</kbd> on Mac), then paste into Excel.</p>
         <ul>
           <li><strong>Good for:</strong> small, simple tables you need once.</li>
-          <li><strong>Watch out for:</strong> it carries over links, fonts and colours; tables with sticky headers or virtual scrolling paste only the visible part; Excel may turn <code>00123</code> into <code>123</code> and <code>3-4</code> into a date.</li>
+          <li><strong>Where it fails:</strong> it carries over links, fonts and colours; tables with sticky headers or virtual scrolling paste only the visible part; div-based data grids often paste as one jumbled column; Excel turns <code>00123</code> into <code>123</code> and <code>3-4</code> into a date.</li>
           <li><strong>Tip:</strong> use <em>Paste Special → Text</em> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> in many setups) to drop formatting.</li>
         </ul>
 
-        <h2 id="excel-from-web">2. Excel's built-in "From Web" import</h2>
+        <h2 id="excel-from-web">3. Excel's built-in "From Web" import</h2>
         <ol class="steps">
           <li>In Excel for Windows or Microsoft 365, go to <strong>Data → Get Data → From Other Sources → From Web</strong>.</li>
           <li>Paste the page URL and click <strong>OK</strong>.</li>
@@ -42,24 +68,19 @@
         </ol>
         <ul>
           <li><strong>Good for:</strong> public pages you want to refresh on a schedule.</li>
-          <li><strong>Watch out for:</strong> it fetches the page from Excel, not your browser, so it can't see pages behind a login, tables rendered by JavaScript or content that depends on your session. It isn't available in every Excel edition.</li>
+          <li><strong>Where it fails:</strong> it fetches the page from Excel, not your browser, so it can't see pages behind a login, tables rendered by JavaScript, ARIA data grids or content that depends on your session. Leading zeros and long SKUs are lost unless you set each column to Text by hand. It isn't available in every Excel edition.</li>
         </ul>
 
-        <h2 id="google-sheets">3. Google Sheets <code>IMPORTHTML</code></h2>
+        <h2 id="google-sheets">4. Google Sheets <code>IMPORTHTML</code></h2>
         <p>In a blank sheet, type:</p>
         <p><code>=IMPORTHTML("https://example.com/page", "table", 1)</code></p>
         <p>The last argument is the table's position on the page, starting at 1. Then use <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</p>
         <ul>
-          <li><strong>Good for:</strong> public, static pages; free and quick.</li>
-          <li><strong>Watch out for:</strong> same limits as Excel's import (no logins, no JavaScript-rendered tables), plus Google's servers fetch the URL, so the site sees Google, not you.</li>
+          <li><strong>Good for:</strong> public, static pages.</li>
+          <li><strong>Where it fails:</strong> same blind spots as Excel's import (no logins, no JavaScript-rendered tables, no div-based grids), plus Google's servers fetch the URL, so the site sees Google, not you. Numeric-looking IDs can still lose their leading zeros on the way into Sheets.</li>
         </ul>
-
-        <h2 id="extension">4. A local browser extension</h2>
-        <p>Extensions read the table after your browser has rendered it, so they work on logged-in dashboards, JavaScript-heavy apps and intranets. The key question is <em>where the data goes</em>: some extensions send page content to a cloud service.</p>
-        <p><a href="{{base}}gridmint/">GridMint</a> (our extension) processes tables entirely in your browser. It detects both semantic HTML <code>&lt;table&gt;</code> elements and the div-based ARIA data grids (<code>role="grid"</code>, <code>role="table"</code>) that many dashboards use instead, resolves <code>colspan</code>/<code>rowspan</code>, skips hidden rows and reads form values. The free version downloads unlimited CSV rows and copies TSV or Markdown. Pro ({{gridmint.price}}, no subscription) builds typed .xlsx files with currencies, percentages, dates and booleans as real Excel values, while leading-zero codes and long SKUs stay text so Excel can't mangle them.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="{{gridmint.chromeStoreUrl}}" rel="noopener">Install GridMint free</a>
-          <a class="btn btn-secondary" href="{{base}}gridmint/privacy/">What it can access</a>
+        <div class="callout">
+          <p><strong>Hit one of these walls?</strong> <a href="{{gridmint.chromeStoreUrl}}" rel="noopener">GridMint Free</a> exports the table straight from your logged-in browser tab. Already have a CSV? Our free <a href="{{base}}tools/csv-to-xlsx/">CSV to XLSX converter</a> keeps leading zeros and long IDs as text and builds the Excel file in your browser, with no upload.</p>
         </div>
 
         <h2 id="pitfalls">Pitfalls to check before you trust the data</h2>

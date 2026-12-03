@@ -10,11 +10,10 @@
         <span class="eyebrow">Comparison · StockLedger</span>
         <h1>A BEAR Bulk Editor free alternative without the 10 product limit</h1>
         <p class="lead">
-          BEAR (WooCommerce Bulk Editor and Products Manager) is a powerful plugin, but its free version lets you
-          bulk edit only a handful of products at a time. If you just need to change prices, sale prices or stock across
-          your whole catalogue, here's an honest comparison.
+          BEAR's free version caps bulk edits at 10 products. StockLedger Free has no cap: change SKUs, prices, sale
+          prices and stock across your whole catalogue, with an atomic snapshot and 1-click undo behind every batch.
         </p>
-        <p class="muted small">Last reviewed: {{lastUpdated}}. Based on BEAR's public WordPress.org listing; check it for the current limits.</p>
+        <p class="muted small">Last reviewed: {{lastUpdated}}. BEAR details come from its public WordPress.org listing.</p>
 
         <h2>The short answer</h2>
         <ul class="check-list">
@@ -23,8 +22,8 @@
           <li>No upgrade banners on your other admin screens, no license key, and no external calls.</li>
         </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Get StockLedger Free</a>
-          <a class="btn btn-secondary" href="{{base}}stockledger/">See all features</a>
+          <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download StockLedger Free</a>
+          <a class="btn btn-secondary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get StockLedger Pro — {{stockledger.price}}</a>
         </div>
 
         <h2>Where the 10-product limit bites</h2>
@@ -39,23 +38,32 @@
         <h2>Feature by feature</h2>
         <div class="table-wrap">
           <table class="compare">
-            <thead><tr><th scope="col"></th><th scope="col" class="ours">StockLedger Free</th><th scope="col">BEAR (free)</th><th scope="col">BEAR (Pro)</th></tr></thead>
+            <thead><tr><th scope="col"></th><th scope="col" class="ours">StockLedger Free</th><th scope="col">BEAR (free)</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">Unlimited</span></td><td><span class="no">10</span></td><td>Unlimited</td></tr>
-              <tr><th scope="row">SKU / price / sale / stock edits</th><td class="ours"><span class="yes">Yes</span></td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Spreadsheet-style grid</th><td class="ours"><span class="yes">Yes</span>, keyboard-navigable inline grid for SKU, regular &amp; sale price, manage stock, stock quantity, stock status and backorders</td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Edit any product field</th><td class="ours"><span class="no">No</span>, focused on SKU, price &amp; stock</td><td>Many fields</td><td><span class="yes">Almost all fields</span></td></tr>
-              <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Yes</span>, atomic snapshot (last 10 batches)</td><td>Per-field history</td><td>Per-field history</td></tr>
-              <tr><th scope="row">Variable products &amp; variations</th><td class="ours">Pro add-on</td><td>Check listing</td><td>Yes</td></tr>
-              <tr><th scope="row">Price</th><td class="ours">$0 (Pro {{stockledger.price}})</td><td>$0</td><td>Paid licence</td></tr>
+              <tr><th scope="row">Products per bulk edit</th><td class="ours"><span class="yes">No cap</span>, 50/100/200 per page</td><td><span class="no">10</span></td></tr>
+              <tr><th scope="row">Focused SKU, regular/sale price, stock &amp; backorder grid</th><td class="ours"><span class="yes">Fast, clutter-free workflow</span>: keyboard-navigable inline cells, changed rows highlighted until you save</td><td>General multi-field editor</td></tr>
+              <tr><th scope="row">1-click undo of a whole batch</th><td class="ours"><span class="yes">Yes</span>, atomic snapshot (last 10 batches; unlimited in Pro)</td><td>Per-field history</td></tr>
+              <tr><th scope="row">wp-admin nag banners</th><td class="ours"><span class="yes">Zero</span></td><td>Upgrade prompts</td></tr>
+              <tr><th scope="row">Price</th><td class="ours"><span class="yes">$0</span>, nothing locked (Pro {{stockledger.price}})</td><td>$0, capped at 10 products</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>When BEAR is the better choice</h2>
-        <p>Both plugins give you a spreadsheet grid, but BEAR's covers far more field types: descriptions, attributes, shipping classes, meta fields and images. If you manage those in bulk, BEAR Pro may be worth paying for. StockLedger deliberately focuses on the high-stakes edits (SKU, regular and sale price, stock quantity, stock status, backorders) and makes them fast, uncapped and reversible with an atomic snapshot behind every batch.</p>
+        <h2>Purpose-built for high-stakes price &amp; stock updates</h2>
+        <p>StockLedger does one job, the edits that cost real money when they go wrong, and makes it fast, uncapped and reversible:</p>
+        <ul class="check-list">
+          <li><strong>No 10-product cap.</strong> Page through your catalogue 50, 100 or 200 products at a time and save as many as you need in one batch.</li>
+          <li><strong>Zero admin nag banners.</strong> No upsell banners on other admin screens, no "rate us" popups, no license key in the free plugin.</li>
+          <li><strong>Automatic rollback on partial errors.</strong> The snapshot is written first; if a product fails to save mid-batch, the products already written are restored automatically.</li>
+          <li><strong>Exact sale-date restoration.</strong> Undo puts back the exact regular price, sale price and sale start/end dates, and clears sale prices and dates that didn't exist before.</li>
+          <li><strong>Variations and self-reverting sale campaigns</strong> with the <a href="{{base}}stockledger/#pricing">Pro add-on</a> ({{stockledger.price}}).</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{stockledger.wpOrgUrl}}" rel="noopener">Download StockLedger Free</a>
+          <a class="btn btn-secondary" href="{{stockledger.gumroadUrl}}" rel="noopener">Get StockLedger Pro — {{stockledger.price}}</a>
+        </div>
 
-        <h2>Moving over safely</h2>
+        <h2>Switch safely in about 60 seconds</h2>
         <ol class="steps">
           <li><strong>Install StockLedger on a staging copy</strong> first if you have one. Both plugins can be active at once; they don't conflict.</li>
           <li><strong>Run a small test batch</strong> (say, +1% on one category), check the preview, apply it, then press Undo and confirm prices are back.</li>
